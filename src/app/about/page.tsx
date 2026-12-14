@@ -35,7 +35,7 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="relative overflow-hidden pt-32 pb-20 px-4 hero-gradient">
+      <section className="relative overflow-hidden pt-12 pb-14 md:pt-32 md:pb-20 px-4 hero-gradient">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-20 left-20 w-64 h-64 rounded-full bg-piwva-sage blur-3xl" />
           <div className="absolute bottom-10 right-20 w-64 h-64 rounded-full bg-piwva-peach blur-3xl" />

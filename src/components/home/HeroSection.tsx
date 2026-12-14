@@ -13,7 +13,7 @@ const stats = [
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden hero-gradient pt-24 pb-16 md:pt-32 md:pb-24">
+    <section className="relative overflow-hidden hero-gradient pt-10 pb-16 md:pt-32 md:pb-24">
       {/* Background Blobs */}
       <div className="absolute top-20 -left-32 w-96 h-96 rounded-full bg-piwva-sage/10 blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 -right-32 w-96 h-96 rounded-full bg-piwva-peach/15 blur-3xl pointer-events-none" />

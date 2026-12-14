@@ -25,7 +25,7 @@ export default function CheckoutPage() {
 
   if (placed) {
     return (
-      <div className="pt-16 min-h-screen flex items-center justify-center">
+      <div className="pt-4 md:pt-20 min-h-screen flex items-center justify-center">
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -55,7 +55,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="pt-16 min-h-screen">
+    <div className="pt-2 md:pt-20 min-h-screen">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <h1 className="text-2xl font-bold text-gray-800 mb-8">Checkout</h1>
 

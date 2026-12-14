@@ -127,10 +127,10 @@ export function Navbar() {
       </svg>
 
       <motion.header
-        initial={{ y: -90, opacity: 0 }}
+        initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: "spring", stiffness: 280, damping: 26 }}
-        className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none"
+        className="fixed bottom-0 md:bottom-auto md:top-0 left-0 right-0 z-[1002] px-3 sm:px-6 pb-3 pt-0 md:pt-4 md:pb-0 pointer-events-none"
       >
         <motion.div
           ref={navContainerRef}
@@ -477,15 +477,15 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed top-[80px] inset-x-0 bottom-0 z-40 md:hidden bg-black/25 backdrop-blur-sm pt-3 px-4 pb-6 overflow-y-auto"
+            className="fixed top-0 inset-x-0 bottom-[78px] z-[1001] md:hidden bg-black/25 backdrop-blur-sm pt-4 px-4 pb-3 flex flex-col"
             onClick={() => setMobileOpen(false)}
           >
             <motion.div
-              initial={{ opacity: 0, y: -20, scale: 0.96 }}
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -20, scale: 0.96 }}
+              exit={{ opacity: 0, y: 24, scale: 0.96 }}
               transition={{ type: "spring", stiffness: 340, damping: 28 }}
-              className="liquid-glass-sheet rounded-3xl p-5 max-w-md mx-auto"
+              className="liquid-glass-sheet mt-auto max-h-full overflow-y-auto rounded-3xl p-5 w-full max-w-md mx-auto"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Mobile Search */}
@@ -515,10 +515,10 @@ export function Navbar() {
                       <Link
                         href={link.href}
                         onClick={() => setMobileOpen(false)}
-                        className={`flex items-center justify-between px-4 py-3 rounded-2xl text-base font-medium transition-all ${
+                        className={`flex items-center justify-between px-4 py-3 rounded-2xl text-base font-medium transition-opacity active:opacity-60 ${
                           isActive
-                            ? "text-piwva-sage font-semibold bg-piwva-sage/10"
-                            : "text-gray-700 dark:text-gray-200 hover:bg-white/60 dark:hover:bg-white/10"
+                            ? "text-piwva-sage font-semibold"
+                            : "text-gray-700 dark:text-gray-200"
                         }`}
                       >
                         <span>{link.label}</span>
@@ -576,14 +576,14 @@ export function Navbar() {
                     <Link
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm text-gray-700 dark:text-gray-200 hover:bg-white/60 dark:hover:bg-white/10 transition-colors"
+                      className="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm text-gray-700 dark:text-gray-200 transition-opacity active:opacity-60"
                     >
                       <item.icon size={17} />
                       {item.label}
                     </Link>
                   </motion.div>
                 ))}
-                <button className="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm text-red-500 hover:bg-red-50/70 dark:hover:bg-red-500/15 w-full transition-colors">
+                <button className="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm text-red-500 w-full transition-opacity active:opacity-60">
                   <LogOut size={17} />
                   Logout
                 </button>

@@ -90,7 +90,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="pt-16 min-h-screen">
+    <div className="pt-2 md:pt-20 min-h-screen">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-gray-800">Settings</h1>

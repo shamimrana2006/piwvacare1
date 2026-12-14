@@ -248,6 +248,13 @@ body,
   z-index: 1000;
 }
 
+@media (max-width: 767px) {
+  .piwva-bag-container {
+    bottom: 84px;
+    left: 16px;
+  }
+}
+
 .piwva-bag-trigger {
   position: relative;
   width: 68px;
@@ -309,6 +316,15 @@ body,
   display: flex;
   flex-direction: column;
   border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 767px) {
+  .piwva-bag-drawer {
+    bottom: 162px;
+    left: 16px;
+    max-width: calc(100vw - 32px);
+    max-height: 62vh;
+  }
 }
 
 .bag-drawer-enter {

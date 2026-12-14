@@ -22,7 +22,7 @@ export default function ProfilePage() {
   const [activeTab, setActiveTab] = useState("Posts");
 
   return (
-    <div className="pt-16 min-h-screen">
+    <div className="pt-0 md:pt-20 min-h-screen">
       {/* Cover */}
       <div className="relative h-48 md:h-64 bg-gradient-to-r from-piwva-sage/40 via-piwva-beige to-piwva-peach/40 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/20" />

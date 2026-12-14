@@ -114,7 +114,7 @@ export default function AIAssistantPage() {
   };
 
   return (
-    <div className="pt-16 min-h-screen flex flex-col">
+    <div className="pt-2 md:pt-20 min-h-screen flex flex-col">
       <div className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex flex-col">
         {/* Header */}
         <div className="flex items-center gap-4 mb-6">

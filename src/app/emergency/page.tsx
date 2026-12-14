@@ -129,7 +129,7 @@ export default function EmergencyPage() {
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <section className="bg-gradient-to-b from-red-50/60 via-piwva-warm to-transparent pt-28 pb-10 px-4">
+      <section className="bg-gradient-to-b from-red-50/60 via-piwva-warm to-transparent pt-8 md:pt-28 pb-10 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center">
