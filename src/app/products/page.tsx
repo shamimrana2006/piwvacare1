@@ -38,9 +38,9 @@ export default function ProductsPage() {
   });
 
   return (
-    <div className="pt-16 min-h-screen">
+    <div className="min-h-screen">
       {/* Header */}
-      <section className="bg-gradient-to-b from-piwva-warm to-transparent py-10 px-4">
+      <section className="bg-gradient-to-b from-piwva-warm to-transparent pt-28 pb-10 px-4">
         <div className="max-w-7xl mx-auto text-center">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -59,7 +59,7 @@ export default function ProductsPage() {
               onChange={(e) => setSearch(e.target.value)}
               type="text"
               placeholder="Search products, brands, categories..."
-              className="w-full h-12 pl-11 pr-4 rounded-2xl bg-white border border-piwva-beige text-sm outline-none focus:border-piwva-sage shadow-sm"
+              className="liquid-card w-full h-12 pl-11 pr-4 rounded-full text-sm outline-none focus:ring-2 focus:ring-piwva-sage/30"
             />
             {search && (
               <button onClick={() => setSearch("")} className="absolute right-4 top-1/2 -translate-y-1/2">
@@ -78,10 +78,8 @@ export default function ProductsPage() {
             <button
               key={ag.id}
               onClick={() => toggleAge(ag.label)}
-              className={`flex items-center gap-1.5 flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
-                selectedAges.includes(ag.label)
-                  ? "bg-piwva-sage text-white border-piwva-sage"
-                  : "bg-white text-gray-600 border-piwva-beige hover:border-piwva-sage"
+              className={`filter-pill flex-shrink-0 text-xs ${
+                selectedAges.includes(ag.label) ? "active" : ""
               }`}
             >
               <span>{ag.emoji}</span>
@@ -94,7 +92,7 @@ export default function ProductsPage() {
           {/* Sidebar Filters (Desktop) */}
           <aside className="hidden lg:block w-60 flex-shrink-0 space-y-5">
             {/* Categories */}
-            <div className="bg-white rounded-2xl border border-piwva-beige/60 p-4">
+            <div className="liquid-card rounded-3xl p-4">
               <h3 className="font-bold text-gray-800 mb-3 text-sm">Categories</h3>
               <div className="space-y-2">
                 {PRODUCT_CATEGORIES.map((cat) => (
@@ -112,7 +110,7 @@ export default function ProductsPage() {
             </div>
 
             {/* Price Range */}
-            <div className="bg-white rounded-2xl border border-piwva-beige/60 p-4">
+            <div className="liquid-card rounded-3xl p-4">
               <h3 className="font-bold text-gray-800 mb-3 text-sm">Price Range</h3>
               <div className="flex items-center justify-between mb-3 text-xs text-gray-500">
                 <span>৳{priceRange[0].toLocaleString()}</span>

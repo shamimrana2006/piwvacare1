@@ -127,9 +127,9 @@ export default function EmergencyPage() {
   const infoCards = EMERGENCY_INFO[selectedAge as keyof typeof EMERGENCY_INFO] || EMERGENCY_INFO["0-3"];
 
   return (
-    <div className="pt-16 min-h-screen">
+    <div className="min-h-screen">
       {/* Header */}
-      <section className="bg-gradient-to-b from-red-50/60 via-piwva-warm to-transparent py-10 px-4">
+      <section className="bg-gradient-to-b from-red-50/60 via-piwva-warm to-transparent pt-28 pb-10 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center">
@@ -181,10 +181,10 @@ export default function EmergencyPage() {
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setSelectedAge(ag.id)}
-                className={`flex flex-col items-center gap-1.5 p-3 rounded-2xl border-2 transition-all ${
+                className={`flex flex-col items-center gap-1.5 p-3 rounded-3xl border transition-all ${
                   selectedAge === ag.id
-                    ? "bg-piwva-sage border-piwva-sage text-white shadow-lg shadow-piwva-sage/30"
-                    : "bg-white border-piwva-beige text-gray-600 hover:border-piwva-sage/50"
+                    ? "bg-gradient-to-br from-piwva-sage to-piwva-green border-white/50 text-white shadow-lg shadow-piwva-sage/30"
+                    : "liquid-card text-gray-600 hover:border-piwva-sage/50"
                 }`}
               >
                 <span className="text-2xl">{ag.emoji}</span>

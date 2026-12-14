@@ -13,7 +13,7 @@ const stats = [
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden hero-gradient pt-8 pb-16 md:pt-14 md:pb-24">
+    <section className="relative overflow-hidden hero-gradient pt-24 pb-16 md:pt-32 md:pb-24">
       {/* Background Blobs */}
       <div className="absolute top-20 -left-32 w-96 h-96 rounded-full bg-piwva-sage/10 blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 -right-32 w-96 h-96 rounded-full bg-piwva-peach/15 blur-3xl pointer-events-none" />
@@ -62,14 +62,14 @@ export function HeroSection() {
           >
             <Link
               href="/products"
-              className="flex items-center gap-2 h-12 px-8 rounded-2xl bg-gradient-to-r from-piwva-sage to-piwva-green text-white font-semibold shadow-lg shadow-piwva-sage/30 hover:shadow-xl hover:shadow-piwva-sage/40 transition-all hover:scale-105"
+              className="flex items-center gap-2 h-12 px-8 rounded-full bg-gradient-to-r from-piwva-sage to-piwva-green text-white font-semibold shadow-lg shadow-piwva-sage/30 border border-white/40 hover:shadow-xl hover:shadow-piwva-sage/40 transition-all hover:scale-105"
             >
               Shop Baby Products
               <ArrowRight size={18} />
             </Link>
             <Link
               href="/emergency"
-              className="flex items-center gap-2 h-12 px-8 rounded-2xl bg-white border-2 border-piwva-beige text-gray-700 font-semibold hover:border-piwva-sage hover:text-piwva-sage transition-all hover:scale-105"
+              className="liquid-glass-btn flex items-center gap-2 h-12 px-8 rounded-full text-gray-800 dark:text-white font-semibold hover:text-piwva-sage"
             >
               <ShieldCheck size={18} />
               Baby Care Guide
@@ -89,7 +89,7 @@ export function HeroSection() {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.4, delay: 0.5 + i * 0.1 }}
-                className="flex flex-col items-center gap-2 p-5 bg-white/80 backdrop-blur-sm rounded-2xl border border-piwva-beige/60 shadow-sm hover:shadow-md transition-all hover:-translate-y-1"
+                className="liquid-card flex flex-col items-center gap-2 p-5 rounded-3xl hover:shadow-lg transition-all hover:-translate-y-1"
               >
                 <div className="w-10 h-10 rounded-xl bg-piwva-sage/15 flex items-center justify-center">
                   <stat.icon size={20} className="text-piwva-sage" />

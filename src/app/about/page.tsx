@@ -33,9 +33,9 @@ const commitments = [
 
 export default function AboutPage() {
   return (
-    <div className="pt-16 min-h-screen">
+    <div className="min-h-screen">
       {/* Hero */}
-      <section className="relative overflow-hidden py-20 px-4 hero-gradient">
+      <section className="relative overflow-hidden pt-32 pb-20 px-4 hero-gradient">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-20 left-20 w-64 h-64 rounded-full bg-piwva-sage blur-3xl" />
           <div className="absolute bottom-10 right-20 w-64 h-64 rounded-full bg-piwva-peach blur-3xl" />
@@ -105,7 +105,7 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-16 px-4 bg-piwva-warm">
+      <section className="py-16 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <span className="text-piwva-sage font-semibold text-sm uppercase tracking-widest">Our Purpose</span>
@@ -116,7 +116,7 @@ export default function AboutPage() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-white rounded-3xl p-8 border border-piwva-beige/60 shadow-sm"
+              className="liquid-card rounded-3xl p-8"
             >
               <div className="w-14 h-14 rounded-2xl bg-piwva-sage/15 flex items-center justify-center mb-5">
                 <Target size={28} className="text-piwva-sage" />
@@ -131,7 +131,7 @@ export default function AboutPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="bg-white rounded-3xl p-8 border border-piwva-beige/60 shadow-sm"
+              className="liquid-card rounded-3xl p-8"
             >
               <div className="w-14 h-14 rounded-2xl bg-piwva-peach/25 flex items-center justify-center mb-5">
                 <Eye size={28} className="text-piwva-peach" />
@@ -160,7 +160,7 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="flex items-start gap-4 p-5 bg-white rounded-2xl border border-piwva-beige/60 hover:border-piwva-sage/40 hover:shadow-md transition-all"
+                className="liquid-card flex items-start gap-4 p-5 rounded-3xl hover:shadow-lg transition-all"
               >
                 <div className="text-3xl flex-shrink-0">{o.emoji}</div>
                 <div>
@@ -174,7 +174,7 @@ export default function AboutPage() {
       </section>
 
       {/* Our Values */}
-      <section className="py-16 px-4 bg-piwva-warm">
+      <section className="py-16 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <span className="text-piwva-sage font-semibold text-sm uppercase tracking-widest">What We Stand For</span>
@@ -189,7 +189,7 @@ export default function AboutPage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
                 whileHover={{ y: -5 }}
-                className="flex flex-col items-center text-center p-6 bg-white rounded-2xl border border-piwva-beige/60 shadow-sm"
+                className="liquid-card flex flex-col items-center text-center p-6 rounded-3xl"
               >
                 <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4" style={{ backgroundColor: v.color + "25" }}>
                   <v.icon size={26} style={{ color: v.color }} />

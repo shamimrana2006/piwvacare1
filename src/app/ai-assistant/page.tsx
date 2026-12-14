@@ -131,7 +131,7 @@ export default function AIAssistantPage() {
         </div>
 
         {/* Age Selection */}
-        <div className="mb-5 p-4 bg-white rounded-2xl border border-piwva-beige/60">
+        <div className="liquid-card mb-5 p-4 rounded-3xl">
           <p className="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
             <Baby size={16} className="text-piwva-sage" />
             Select your baby's age for personalized guidance:
@@ -141,10 +141,8 @@ export default function AIAssistantPage() {
               <button
                 key={ag.id}
                 onClick={() => { setSelectedAge(ag.id); sendMessage(`My baby is ${ag.label}. Tell me about care at this age.`); }}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
-                  selectedAge === ag.id
-                    ? "bg-piwva-sage text-white border-piwva-sage"
-                    : "bg-white text-gray-600 border-piwva-beige hover:border-piwva-sage"
+                className={`filter-pill text-xs ${
+                  selectedAge === ag.id ? "active" : ""
                 }`}
               >
                 {ag.emoji} {ag.label}
@@ -162,7 +160,7 @@ export default function AIAssistantPage() {
         </div>
 
         {/* Chat Area */}
-        <div className="flex-1 bg-white rounded-2xl border border-piwva-beige/60 overflow-hidden flex flex-col" style={{ minHeight: "500px" }}>
+        <div className="liquid-card flex-1 rounded-3xl overflow-hidden flex flex-col" style={{ minHeight: "500px" }}>
           {/* Messages */}
           <div className="flex-1 overflow-y-auto p-5 space-y-1">
             {messages.map((msg, i) => (

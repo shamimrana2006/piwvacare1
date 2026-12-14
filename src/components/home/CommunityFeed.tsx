@@ -144,7 +144,7 @@ function CreatePostBox() {
   return (
     <motion.div
       layout
-      className="bg-white rounded-2xl border border-piwva-beige/60 overflow-hidden mb-5 shadow-sm"
+      className="liquid-card rounded-3xl overflow-hidden mb-5"
     >
       <div className="p-4">
         <div className="flex items-center gap-3">
@@ -309,7 +309,7 @@ export function CommunityFeed() {
 
           {/* Load More */}
           <div className="text-center mt-8">
-            <button className="flex items-center gap-2 mx-auto px-6 py-3 rounded-2xl border-2 border-piwva-beige text-piwva-brown font-semibold hover:border-piwva-sage hover:text-piwva-sage transition-all hover:scale-105">
+            <button className="liquid-glass-btn flex items-center gap-2 mx-auto px-6 py-3 rounded-full text-gray-700 dark:text-gray-200 font-semibold hover:text-piwva-sage">
               Load More Posts
               <ChevronDown size={16} />
             </button>
@@ -323,7 +323,7 @@ export function CommunityFeed() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 }}
-            className="bg-gradient-to-br from-piwva-sage to-piwva-green rounded-2xl p-5 text-white mb-4 shadow-lg"
+            className="bg-gradient-to-br from-piwva-sage/95 to-piwva-green/95 backdrop-blur-xl border border-white/40 rounded-3xl p-5 text-white mb-4 shadow-xl shadow-piwva-sage/25"
           >
             <div className="flex items-center gap-2 mb-3">
               <Sparkles size={20} />
@@ -333,9 +333,9 @@ export function CommunityFeed() {
             <input
               type="text"
               placeholder="Ask anything about baby care..."
-              className="w-full h-9 px-3 rounded-xl bg-white/20 backdrop-blur-sm border border-white/30 text-sm text-white placeholder:text-white/60 outline-none focus:bg-white/30 mb-3"
+              className="w-full h-9 px-3.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/35 text-sm text-white placeholder:text-white/65 outline-none focus:bg-white/30 mb-3"
             />
-            <button className="w-full h-9 rounded-xl bg-white text-piwva-sage font-semibold text-sm hover:bg-white/90 transition-colors">
+            <button className="w-full h-9 rounded-full bg-white text-piwva-sage font-semibold text-sm hover:bg-white/90 transition-colors shadow-sm">
               Ask AI Assistant
             </button>
           </motion.div>
@@ -345,7 +345,7 @@ export function CommunityFeed() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.4 }}
-            className="bg-white rounded-2xl border border-piwva-beige/60 p-4 mb-4"
+            className="liquid-card rounded-3xl p-4 mb-4"
           >
             <h3 className="font-bold text-gray-800 mb-3 flex items-center gap-2">
               <TrendingUp size={16} className="text-piwva-peach" />
@@ -364,7 +364,7 @@ export function CommunityFeed() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.5 }}
-            className="bg-white rounded-2xl border border-piwva-beige/60 p-4"
+            className="liquid-card rounded-3xl p-4"
           >
             <h3 className="font-bold text-gray-800 mb-3">Quick Access</h3>
             {[

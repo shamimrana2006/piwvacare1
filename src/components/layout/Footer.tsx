@@ -38,32 +38,32 @@ const supportLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-gray-900 text-gray-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+    <footer className="px-3 sm:px-6 pb-8 pt-10">
+      <div className="liquid-card max-w-7xl mx-auto rounded-[2rem] px-6 sm:px-10 pt-12 pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
           {/* Brand */}
           <div className="lg:col-span-1">
             <div className="mb-4">
               <div className="relative h-8 w-28">
                 <Image
-                  src="/logo/piwva-white.png"
+                  src="/logo/piwva.png"
                   alt="Piwva"
                   fill
-                  className="object-contain object-left"
+                  className="object-contain object-left dark:brightness-0 dark:invert transition-all"
                 />
               </div>
             </div>
-            <p className="text-sm text-gray-400 leading-relaxed mb-5">
+            <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-5">
               Your trusted baby care companion. Quality products, trusted information, and a supportive community — all in one place.
             </p>
             <p className="text-xs font-semibold text-piwva-sage italic mb-5">"Caring for Every Little Beginning"</p>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               {socialLinks.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
                   aria-label={s.label}
-                  className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center hover:bg-piwva-sage transition-colors"
+                  className="liquid-glass-btn w-9 h-9 rounded-full flex items-center justify-center text-gray-700 dark:text-gray-200 hover:text-piwva-sage"
                 >
                   <s.icon size={15} />
                 </a>
@@ -73,11 +73,11 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-bold text-white mb-5 text-sm uppercase tracking-wider">Quick Links</h3>
+            <h3 className="font-bold text-gray-800 dark:text-white mb-5 text-sm uppercase tracking-wider">Quick Links</h3>
             <ul className="space-y-3">
               {quickLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-sm text-gray-400 hover:text-piwva-sage-light transition-colors">
+                  <Link href={l.href} className="text-sm text-gray-600 dark:text-gray-400 hover:text-piwva-sage transition-colors">
                     {l.label}
                   </Link>
                 </li>
@@ -87,11 +87,11 @@ export function Footer() {
 
           {/* Support */}
           <div>
-            <h3 className="font-bold text-white mb-5 text-sm uppercase tracking-wider">Customer Support</h3>
+            <h3 className="font-bold text-gray-800 dark:text-white mb-5 text-sm uppercase tracking-wider">Customer Support</h3>
             <ul className="space-y-3">
               {supportLinks.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} className="text-sm text-gray-400 hover:text-piwva-sage-light transition-colors">
+                  <a href={l.href} className="text-sm text-gray-600 dark:text-gray-400 hover:text-piwva-sage transition-colors">
                     {l.label}
                   </a>
                 </li>
@@ -101,43 +101,43 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="font-bold text-white mb-5 text-sm uppercase tracking-wider">Contact Us</h3>
+            <h3 className="font-bold text-gray-800 dark:text-white mb-5 text-sm uppercase tracking-wider">Contact Us</h3>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <Mail size={16} className="text-piwva-sage mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-xs text-gray-500 mb-0.5">Email</p>
-                  <a href="mailto:support@piwva.com" className="text-sm text-gray-300 hover:text-piwva-sage-light">support@piwva.com</a>
+                  <a href="mailto:support@piwva.com" className="text-sm text-gray-700 dark:text-gray-300 hover:text-piwva-sage">support@piwva.com</a>
                 </div>
               </li>
               <li className="flex items-start gap-3">
                 <Phone size={16} className="text-piwva-sage mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-xs text-gray-500 mb-0.5">Hotline</p>
-                  <a href="tel:+8801700000000" className="text-sm text-gray-300 hover:text-piwva-sage-light">+880 170 000 0000</a>
+                  <a href="tel:+8801700000000" className="text-sm text-gray-700 dark:text-gray-300 hover:text-piwva-sage">+880 170 000 0000</a>
                 </div>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin size={16} className="text-piwva-sage mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-xs text-gray-500 mb-0.5">Address</p>
-                  <p className="text-sm text-gray-300">Dhaka, Bangladesh</p>
+                  <p className="text-sm text-gray-700 dark:text-gray-300">Dhaka, Bangladesh</p>
                 </div>
               </li>
               <li>
                 <p className="text-xs text-gray-500">Support Hours</p>
-                <p className="text-sm text-gray-300 mt-0.5">Sat–Thu: 9AM – 9PM</p>
+                <p className="text-sm text-gray-700 dark:text-gray-300 mt-0.5">Sat–Thu: 9AM – 9PM</p>
               </li>
             </ul>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="border-t border-white/50 dark:border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-gray-500 text-center sm:text-left">
             Copyright &copy; 2026 <span className="text-piwva-sage font-semibold">Piwva</span>. All Rights Reserved.
           </p>
-          <p className="text-xs text-gray-600 flex items-center gap-1.5">
+          <p className="text-xs text-gray-500 flex items-center gap-1.5">
             Made with <Heart size={12} className="text-piwva-peach fill-piwva-peach" /> for every little beginning
           </p>
         </div>

@@ -75,10 +75,10 @@ export default function ProfilePage() {
               key={tab.label}
               whileTap={{ scale: 0.95 }}
               onClick={() => setActiveTab(tab.label)}
-              className={`flex flex-col items-center gap-1 p-3 rounded-2xl border-2 transition-all ${
+              className={`flex flex-col items-center gap-1 p-3 rounded-3xl border transition-all ${
                 activeTab === tab.label
-                  ? "border-piwva-sage bg-piwva-sage/10"
-                  : "border-piwva-beige bg-white hover:border-piwva-sage/40"
+                  ? "border-piwva-sage bg-piwva-sage/15 shadow-md"
+                  : "liquid-card hover:border-piwva-sage/40"
               }`}
             >
               <tab.icon size={18} className={activeTab === tab.label ? "text-piwva-sage" : "text-gray-400"} />
@@ -123,7 +123,7 @@ export default function ProfilePage() {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.1 }}
-                  className="flex items-center gap-4 p-4 bg-white rounded-2xl border border-piwva-beige/60"
+                  className="liquid-card flex items-center gap-4 p-4 rounded-3xl"
                 >
                   <div className="w-12 h-12 rounded-xl bg-piwva-warm flex items-center justify-center">
                     <Package size={20} className="text-piwva-sage" />

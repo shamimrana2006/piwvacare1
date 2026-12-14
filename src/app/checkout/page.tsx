@@ -78,7 +78,7 @@ export default function CheckoutPage() {
           {/* Form */}
           <div className="lg:col-span-2 space-y-5">
             {step === 1 && (
-              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="bg-white rounded-2xl border border-piwva-beige/60 p-6">
+              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="liquid-card rounded-3xl p-6">
                 <h2 className="font-bold text-gray-800 text-lg mb-5">Delivery Information</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {["Full Name", "Phone Number"].map((f) => (
@@ -111,7 +111,7 @@ export default function CheckoutPage() {
             )}
 
             {step === 2 && (
-              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="bg-white rounded-2xl border border-piwva-beige/60 p-6">
+              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="liquid-card rounded-3xl p-6">
                 <h2 className="font-bold text-gray-800 text-lg mb-5">Payment Method</h2>
                 <div className="space-y-3">
                   {paymentMethods.map((pm) => (
@@ -132,7 +132,7 @@ export default function CheckoutPage() {
             )}
 
             {step === 3 && (
-              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="bg-white rounded-2xl border border-piwva-beige/60 p-6">
+              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="liquid-card rounded-3xl p-6">
                 <h2 className="font-bold text-gray-800 text-lg mb-5">Review Your Order</h2>
                 <div className="space-y-3 mb-5">
                   {items.map((item) => (
@@ -164,8 +164,8 @@ export default function CheckoutPage() {
           </div>
 
           {/* Order Summary */}
-          <div className="lg:sticky lg:top-20 h-fit">
-            <div className="bg-white rounded-2xl border border-piwva-beige/60 p-5">
+          <div className="lg:sticky lg:top-24 h-fit">
+            <div className="liquid-card rounded-3xl p-5">
               <h3 className="font-bold text-gray-800 mb-4">Order Summary</h3>
               <div className="space-y-2.5 text-sm mb-4">
                 <div className="flex justify-between text-gray-500">

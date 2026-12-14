@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
+import { LoadingScreen } from "@/components/layout/LoadingScreen";
 import { ShoppingBag } from "@/components/bag/ShoppingBag";
 import { BagProvider } from "@/context/BagContext";
 import { ThemeProvider } from "@/context/ThemeContext";
@@ -35,6 +36,7 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           <BagProvider>
+            <LoadingScreen />
             <Navbar />
             <main className="min-h-screen">{children}</main>
             <ShoppingBag />

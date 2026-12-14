@@ -100,7 +100,7 @@ export default function SettingsPage() {
         <div className="flex flex-col lg:flex-row gap-6">
           {/* Sidebar */}
           <aside className="lg:w-56 flex-shrink-0">
-            <div className="bg-white rounded-2xl border border-piwva-beige/60 overflow-hidden">
+            <div className="liquid-card rounded-3xl overflow-hidden">
               {settingsTabs.map((tab) => (
                 <button
                   key={tab.id}
@@ -128,7 +128,7 @@ export default function SettingsPage() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.2 }}
-                className="bg-white rounded-2xl border border-piwva-beige/60 p-6"
+                className="liquid-card rounded-3xl p-6"
               >
                 {/* Account */}
                 {activeTab === "account" && (
