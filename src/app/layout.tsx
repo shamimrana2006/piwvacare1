@@ -3,6 +3,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { ShoppingBag } from "@/components/bag/ShoppingBag";
 import { BagProvider } from "@/context/BagContext";
+import { ThemeProvider } from "@/context/ThemeContext";
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
@@ -32,12 +33,14 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <BagProvider>
-          <Navbar />
-          <main className="min-h-screen">{children}</main>
-          <ShoppingBag />
-          <Toaster />
-        </BagProvider>
+        <ThemeProvider>
+          <BagProvider>
+            <Navbar />
+            <main className="min-h-screen">{children}</main>
+            <ShoppingBag />
+            <Toaster />
+          </BagProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

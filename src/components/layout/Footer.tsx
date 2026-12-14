@@ -22,7 +22,7 @@ const socialLinks = [
 const quickLinks = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/products" },
-  { label: "Emergency Info", href: "/emergency" },
+  { label: "Health Tips", href: "/emergency" },
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
 ];

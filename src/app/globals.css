@@ -2,9 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
-
 :root {
+  --piwva-accent-rgb: 123 158 135;
+  --piwva-accent-dark-rgb: 107 158 120;
+  --piwva-accent-light-rgb: 168 197 176;
   --background: 40 33% 97%;
   --foreground: 25 20% 20%;
   --card: 0 0% 100%;
@@ -27,6 +28,46 @@
   --radius: 0.75rem;
 }
 
+/* Color Palettes */
+html[data-accent="sage"] {
+  --piwva-accent-rgb: 123 158 135;
+  --piwva-accent-dark-rgb: 107 158 120;
+  --piwva-accent-light-rgb: 168 197 176;
+}
+html[data-accent="ocean"] {
+  --piwva-accent-rgb: 74 144 217;
+  --piwva-accent-dark-rgb: 53 118 189;
+  --piwva-accent-light-rgb: 138 188 238;
+}
+html[data-accent="peach"] {
+  --piwva-accent-rgb: 232 132 90;
+  --piwva-accent-dark-rgb: 209 107 66;
+  --piwva-accent-light-rgb: 247 182 153;
+}
+html[data-accent="lavender"] {
+  --piwva-accent-rgb: 142 116 184;
+  --piwva-accent-dark-rgb: 117 91 160;
+  --piwva-accent-light-rgb: 186 168 218;
+}
+html[data-accent="rose"] {
+  --piwva-accent-rgb: 214 109 139;
+  --piwva-accent-dark-rgb: 189 84 114;
+  --piwva-accent-light-rgb: 238 164 186;
+}
+
+html.dark {
+  --background: 160 15% 8%;
+  --foreground: 35 25% 92%;
+  --card: 160 14% 12%;
+  --card-foreground: 35 25% 92%;
+  --popover: 160 14% 12%;
+  --popover-foreground: 35 25% 92%;
+  --muted: 160 12% 16%;
+  --muted-foreground: 35 12% 65%;
+  --border: 160 12% 22%;
+  --input: 160 12% 22%;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -43,22 +84,122 @@ body {
   font-family: 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* ============ CUSTOM SCROLLBAR ============ */
+html.dark body {
+  background-color: #0E1311;
+  color: #F3EFEA;
+}
+
+/* Dark Mode Surface & Typography Polish */
+html.dark .bg-white {
+  background-color: #161D1A !important;
+}
+html.dark .bg-piwva-warm {
+  background-color: #1C2420 !important;
+}
+html.dark .post-card,
+html.dark .product-card,
+html.dark .info-card,
+html.dark .piwva-bag-drawer,
+html.dark .bag-drawer-footer {
+  background-color: #161D1A !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+html.dark .bag-item {
+  background-color: #1D2622 !important;
+}
+html.dark .bag-item:hover {
+  background-color: #24302B !important;
+}
+html.dark .text-gray-800 {
+  color: #F3EFEA !important;
+}
+html.dark .text-gray-700 {
+  color: #E0DAD2 !important;
+}
+html.dark .text-gray-600 {
+  color: #C2BBB2 !important;
+}
+html.dark .text-gray-500 {
+  color: #9C968E !important;
+}
+html.dark .border-piwva-beige,
+html.dark .border-piwva-beige\/60,
+html.dark .border-piwva-beige\/50,
+html.dark .border-piwva-beige\/40 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+html.dark .hero-gradient {
+  background: radial-gradient(ellipse at top, rgb(var(--piwva-accent-rgb) / 0.16) 0%, #0E1311 65%) !important;
+}
+html.dark .filter-pill {
+  background: #18201D;
+  color: #C2BBB2;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+html.dark .filter-pill.active {
+  background: rgb(var(--piwva-accent-rgb));
+  color: #fff;
+  border-color: rgb(var(--piwva-accent-rgb));
+}
+html.dark .liquid-glass-nav {
+  background: linear-gradient(
+    135deg,
+    rgba(24, 31, 28, 0.45) 0%,
+    rgba(16, 22, 19, 0.25) 50%,
+    rgba(24, 31, 28, 0.38) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 18px 46px -10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.08);
+}
+html.dark .liquid-pill-active {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.08) 55%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.36);
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.38),
+    0 0 12px rgb(var(--piwva-accent-rgb) / 0.22),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 5px rgba(255, 255, 255, 0.12);
+}
+html.dark .liquid-glass-btn {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.16);
+}
+html.dark .liquid-glass-sheet {
+  background: linear-gradient(
+    145deg,
+    rgba(24, 31, 28, 0.85) 0%,
+    rgba(16, 22, 19, 0.78) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* ============ HIDE VISIBLE SCROLLBARS ============ */
+html,
+body,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #F7F3ED;
-}
-::-webkit-scrollbar-thumb {
-  background: #A8C5B0;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #7B9E87;
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* ============ ANIMATED SHOPPING BAG (LEFT SIDE & CUSTOM CSS CANVAS) ============ */
@@ -569,4 +710,200 @@ input[type="range"]::-webkit-slider-thumb:hover {
   font-size: 14px;
   font-weight: 500;
   color: #2D2015;
+}
+
+/* ============ APPLE LIQUID GLASS NAVBAR (iOS 26 / iPhone 17 Pro Max Style) ============ */
+.liquid-glass-nav {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.06) 45%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  backdrop-filter: url(#apple-liquid-glass) blur(16px) saturate(230%) brightness(1.07);
+  -webkit-backdrop-filter: blur(18px) saturate(230%) brightness(1.07);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 16px 42px -10px rgba(20, 28, 24, 0.18),
+    0 4px 14px -2px rgba(123, 158, 135, 0.14),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.28),
+    inset 1.5px 0 2px rgba(255, 255, 255, 0.45),
+    inset -1.5px 0 2px rgba(255, 255, 255, 0.45);
+  transition: background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.liquid-glass-nav.scrolled {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0.24) 100%
+  );
+  box-shadow:
+    0 20px 54px -10px rgba(20, 28, 24, 0.22),
+    0 6px 18px -4px rgba(123, 158, 135, 0.18),
+    inset 0 2px 2px rgba(255, 255, 255, 0.98),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.32);
+}
+
+/* Flowing liquid caustics inside the glass */
+.liquid-glass-flow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.liquid-glass-flow::before {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -30%;
+  width: 60%;
+  height: 220%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 45%,
+    rgba(255, 255, 255, 0.48) 50%,
+    rgba(255, 255, 255, 0.22) 55%,
+    transparent 100%
+  );
+  transform: rotate(22deg);
+  animation: liquid-sheen 7.5s ease-in-out infinite;
+}
+
+@keyframes liquid-sheen {
+  0% { transform: translateX(-140%) rotate(22deg); opacity: 0; }
+  20% { opacity: 0.9; }
+  55% { transform: translateX(340%) rotate(22deg); opacity: 0.7; }
+  100% { transform: translateX(340%) rotate(22deg); opacity: 0; }
+}
+
+/* Interactive cursor-tracking specular lens */
+.liquid-glass-specular {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    240px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0.18) 32%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.liquid-glass-nav:hover .liquid-glass-specular {
+  opacity: 1;
+}
+
+/* Chromatic dispersion rim (rainbow/glass edge refraction) */
+.liquid-glass-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.2px;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(168, 210, 235, 0.55) 24%,
+    rgba(244, 168, 138, 0.42) 50%,
+    rgba(168, 215, 185, 0.6) 76%,
+    rgba(255, 255, 255, 0.95) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Liquid Droplet Active Pill (Apple Crystal Glass Style) */
+.liquid-pill-active {
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.38) 55%,
+    rgba(255, 255, 255, 0.62) 100%
+  );
+  backdrop-filter: blur(16px) saturate(200%);
+  -webkit-backdrop-filter: blur(16px) saturate(200%);
+  box-shadow:
+    0 6px 18px -2px rgba(20, 28, 24, 0.12),
+    0 2px 6px rgb(var(--piwva-accent-rgb) / 0.18),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+}
+
+.liquid-pill-active::before {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 10%;
+  right: 10%;
+  height: 44%;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  pointer-events: none;
+}
+
+/* Liquid Glass Action Button */
+.liquid-glass-btn {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  backdrop-filter: blur(14px) saturate(200%);
+  -webkit-backdrop-filter: blur(14px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.06),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.25);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.liquid-glass-btn:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.26) 100%
+  );
+  transform: translateY(-1.5px) scale(1.06);
+  box-shadow:
+    0 8px 20px rgba(123, 158, 135, 0.2),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1);
+}
+
+.liquid-glass-btn:active {
+  transform: scale(0.92);
+}
+
+/* Liquid Glass Dropdown / Mobile Sheet */
+.liquid-glass-sheet {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  backdrop-filter: blur(30px) saturate(230%) brightness(1.06);
+  -webkit-backdrop-filter: blur(30px) saturate(230%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 24px 60px -12px rgba(20, 28, 24, 0.22),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.3);
 }
