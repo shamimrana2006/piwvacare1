@@ -16,7 +16,7 @@ import {
   Settings,
   Package,
   Baby,
-  Sparkles,
+  Star,
   Sun,
   Moon,
   Palette,
@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { useBag } from "@/context/BagContext";
 import { useTheme, ACCENT_THEMES } from "@/context/ThemeContext";
+import { useLanguage } from "@/context/LanguageContext";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -44,6 +45,7 @@ export function Navbar() {
   const router = useRouter();
   const { totalCount, openBag } = useBag();
   const { mode, accent, setMode, toggleMode, setAccent } = useTheme();
+  const { t } = useLanguage();
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -230,7 +232,7 @@ export function Navbar() {
                           stiffness: 420,
                           damping: 28,
                         }}
-                        className="absolute inset-0 rounded-full bg-white/45 dark:bg-white/12 border border-white/65 dark:border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)] z-0"
+                        className="absolute inset-0 rounded-full bg-white/20 dark:bg-white/8 border border-white/35 dark:border-white/12 shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)] z-0"
                       />
                     )}
 
@@ -259,7 +261,7 @@ export function Navbar() {
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search..."
+                      placeholder={t("খুঁজুন...", "Search...")}
                       className="w-full h-9 px-3.5 rounded-full bg-white/70 dark:bg-white/10 backdrop-blur-md border border-white/80 dark:border-white/20 text-sm text-gray-800 dark:text-white placeholder:text-gray-400 outline-none focus:bg-white/90 dark:focus:bg-white/20 shadow-inner transition-all"
                       onKeyDown={(e) => {
                         if (e.key === "Escape") setSearchOpen(false);
@@ -315,7 +317,7 @@ export function Navbar() {
                             }`}
                           >
                             <Sun size={14} />
-                            Light
+                            {t("লাইট", "Light")}
                           </button>
                           <button
                             onClick={() => setMode("dark")}
@@ -326,7 +328,7 @@ export function Navbar() {
                             }`}
                           >
                             <Moon size={14} />
-                            Dark
+                            {t("ডার্ক", "Dark")}
                           </button>
                         </div>
                       </div>
@@ -334,7 +336,7 @@ export function Navbar() {
                       {/* Color Palette Picker */}
                       <div>
                         <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2.5">
-                          Theme Color
+                          {t("থিম কালার", "Theme Color")}
                         </p>
                         <div className="flex items-center justify-between gap-2">
                           {ACCENT_THEMES.map((item) => {
@@ -365,7 +367,7 @@ export function Navbar() {
                 href="/ai-assistant"
                 className="hidden md:flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-gradient-to-r from-piwva-sage/90 to-piwva-green/90 backdrop-blur-md border border-white/40 text-white text-xs font-semibold shadow-md shadow-piwva-sage/25 hover:shadow-lg hover:scale-105 active:scale-95 transition-all"
               >
-                <Sparkles size={13} />
+                <Star size={13} />
                 <span>AI</span>
               </Link>
 
@@ -429,7 +431,7 @@ export function Navbar() {
                       className="liquid-glass-sheet absolute right-0 top-full mt-3 w-56 rounded-3xl overflow-hidden py-2"
                     >
                       <div className="px-4 py-3 border-b border-white/60 dark:border-white/10">
-                        <p className="text-sm font-semibold text-gray-800 dark:text-white">Welcome back!</p>
+                        <p className="text-sm font-semibold text-gray-800 dark:text-white">{t("স্বাগতম!", "Welcome back!")}</p>
                         <p className="text-xs text-gray-500 dark:text-gray-400">parent@piwva.com</p>
                       </div>
                       <div className="py-1">
@@ -448,7 +450,7 @@ export function Navbar() {
                       <div className="border-t border-white/60 dark:border-white/10 mt-1 pt-1">
                         <button className="flex items-center gap-3 mx-2 px-3 py-2 rounded-2xl text-sm text-red-500 hover:bg-red-50/80 dark:hover:bg-red-500/15 w-[calc(100%-16px)] transition-colors">
                           <LogOut size={15} />
-                          Logout
+                          {t("লগআউট", "Logout")}
                         </button>
                       </div>
                     </motion.div>
@@ -496,7 +498,7 @@ export function Navbar() {
                 />
                 <input
                   type="text"
-                  placeholder="Search products, posts..."
+                  placeholder={t("Products, Post খুঁজুন...", "Search products, posts...")}
                   className="w-full h-11 pl-10 pr-4 rounded-full bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/20 text-sm text-gray-800 dark:text-white outline-none focus:bg-white dark:focus:bg-white/20 shadow-inner"
                 />
               </div>
@@ -542,7 +544,7 @@ export function Navbar() {
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/60 dark:bg-white/10 text-xs font-semibold text-gray-800 dark:text-white"
                   >
                     {mode === "dark" ? <Moon size={13} /> : <Sun size={13} />}
-                    {mode === "dark" ? "Dark Mode" : "Light Mode"}
+                    {mode === "dark" ? t("ডার্ক মোড", "Dark Mode") : t("লাইট মোড", "Light Mode")}
                   </button>
                 </div>
                 <div className="flex items-center justify-between gap-2">
@@ -585,7 +587,7 @@ export function Navbar() {
                 ))}
                 <button className="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm text-red-500 w-full transition-opacity active:opacity-60">
                   <LogOut size={17} />
-                  Logout
+                  {t("লগআউট", "Logout")}
                 </button>
               </div>
 
@@ -596,8 +598,8 @@ export function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center justify-center gap-2 w-full h-12 rounded-full bg-gradient-to-r from-piwva-sage to-piwva-green text-white font-semibold shadow-lg shadow-piwva-sage/25"
                 >
-                  <Sparkles size={18} />
-                  AI Baby Care Assistant
+                  <Star size={18} />
+                  {t("AI Baby Care সহায়তা", "AI Baby Care Assistant")}
                 </Link>
               </div>
             </motion.div>

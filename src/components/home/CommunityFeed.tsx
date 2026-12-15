@@ -5,11 +5,12 @@ import Image from "next/image";
 import {
   Heart, MessageCircle, Share2, Bookmark, Flag, MoreHorizontal,
   Plus, Image as ImageIcon, Video, Tag, ChevronDown, BadgeCheck,
-  Sparkles, Filter, TrendingUp, Clock, Flame
+  Star, Filter, TrendingUp, Clock, Flame
 } from "lucide-react";
 import { COMMUNITY_POSTS, POST_CATEGORIES } from "@/lib/data";
+import { useLanguage } from "@/context/LanguageContext";
 
-const sourceFilters = ["All Posts", "Parents / Public", "Piwva Authority", "Verified Experts"];
+const sourceFilters = ["All Posts", "Parents", "Authority", "Doctors"];
 const categoryFilters = ["All", "Health", "Food", "Sleep", "Skin Care", "Development", "General"];
 const sortFilters = [
   { label: "Latest", icon: Clock },
@@ -46,7 +47,7 @@ function PostCard({ post, index }: { post: (typeof COMMUNITY_POSTS)[0]; index: n
               {post.isVerified && (
                 <span className={`verified-badge ${post.verifiedType === "authority" ? "verified-authority" : "verified-expert"}`}>
                   <BadgeCheck size={10} />
-                  {post.verifiedType === "authority" ? "Authority" : "Expert"}
+                  {post.verifiedType === "authority" ? "Authority" : "Doctor"}
                 </span>
               )}
             </div>
@@ -65,7 +66,7 @@ function PostCard({ post, index }: { post: (typeof COMMUNITY_POSTS)[0]; index: n
           <span className="text-xs px-2 py-1 rounded-full bg-piwva-warm text-piwva-brown font-medium">
             {post.category}
           </span>
-          <button className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:bg-piwva-warm">
+          <button className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-700 dark:hover:text-white transition-colors">
             <MoreHorizontal size={16} />
           </button>
         </div>
@@ -107,17 +108,17 @@ function PostCard({ post, index }: { post: (typeof COMMUNITY_POSTS)[0]; index: n
             whileTap={{ scale: 0.85 }}
             onClick={handleLike}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium transition-colors ${
-              liked ? "bg-red-50 text-red-500" : "text-gray-500 hover:bg-piwva-warm"
+              liked ? "text-red-500" : "text-gray-500 hover:text-gray-800 dark:hover:text-white"
             }`}
           >
             <Heart size={16} className={liked ? "fill-red-500 text-red-500" : ""} />
             <span>{likeCount}</span>
           </motion.button>
-          <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium text-gray-500 hover:bg-piwva-warm transition-colors">
+          <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium text-gray-500 hover:text-gray-800 dark:hover:text-white transition-colors">
             <MessageCircle size={16} />
             <span>{post.comments}</span>
           </button>
-          <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium text-gray-500 hover:bg-piwva-warm transition-colors">
+          <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium text-gray-500 hover:text-gray-800 dark:hover:text-white transition-colors">
             <Share2 size={16} />
             <span>{post.shares}</span>
           </button>
@@ -126,7 +127,7 @@ function PostCard({ post, index }: { post: (typeof COMMUNITY_POSTS)[0]; index: n
           whileTap={{ scale: 0.85 }}
           onClick={() => setSaved((s) => !s)}
           className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl transition-colors ${
-            saved ? "text-piwva-sage bg-piwva-sage/10" : "text-gray-400 hover:bg-piwva-warm"
+            saved ? "text-piwva-sage" : "text-gray-400 hover:text-piwva-sage"
           }`}
         >
           <Bookmark size={16} className={saved ? "fill-piwva-sage" : ""} />
@@ -137,6 +138,7 @@ function PostCard({ post, index }: { post: (typeof COMMUNITY_POSTS)[0]; index: n
 }
 
 function CreatePostBox() {
+  const { t } = useLanguage();
   const [expanded, setExpanded] = useState(false);
   const [content, setContent] = useState("");
   const [category, setCategory] = useState("");
@@ -155,7 +157,7 @@ function CreatePostBox() {
             onClick={() => setExpanded(true)}
             className="flex-1 h-10 px-4 rounded-xl bg-piwva-warm border border-piwva-beige text-gray-400 text-sm text-left hover:border-piwva-sage/50 transition-colors"
           >
-            Share your parenting experience...
+            {t("আপনার Parenting অভিজ্ঞতা শেয়ার করুন...", "Share your parenting experience...")}
           </button>
         </div>
 
@@ -170,7 +172,7 @@ function CreatePostBox() {
               <textarea
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
-                placeholder="What's on your mind? Share your baby care experience..."
+                placeholder={t("আপনার Baby Care-এর অভিজ্ঞতা বা প্রশ্ন শেয়ার করুন...", "What's on your mind? Share your baby care experience...")}
                 className="w-full p-3 rounded-xl bg-piwva-warm border border-piwva-beige text-sm text-gray-700 placeholder:text-gray-400 outline-none focus:border-piwva-sage resize-none"
                 rows={3}
                 autoFocus
@@ -193,17 +195,17 @@ function CreatePostBox() {
                     <Video size={14} />
                     Video
                   </button>
-                  <button className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-blue-500 bg-blue-50 hover:bg-blue-100 text-xs font-medium transition-colors">
+                  <button className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-blue-500 bg-blue-500/10 hover:bg-blue-500/20 text-xs font-medium transition-colors">
                     <Tag size={14} />
                     Tags
                   </button>
                 </div>
                 <div className="flex items-center gap-2">
-                  <button onClick={() => setExpanded(false)} className="px-4 py-2 rounded-xl text-sm text-gray-500 hover:bg-piwva-warm">
+                  <button onClick={() => setExpanded(false)} className="px-4 py-2 rounded-xl text-sm text-gray-500 hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-800 dark:hover:text-white transition-colors">
                     Cancel
                   </button>
                   <button className="px-5 py-2 rounded-xl bg-piwva-sage text-white text-sm font-semibold hover:bg-piwva-green transition-colors">
-                    Post
+                    {t("পোস্ট করুন", "Post")}
                   </button>
                 </div>
               </div>
@@ -213,13 +215,13 @@ function CreatePostBox() {
 
         {!expanded && (
           <div className="flex items-center gap-3 mt-3 pt-3 border-t border-piwva-beige/40">
-            <button className="flex items-center gap-1.5 flex-1 justify-center py-1.5 rounded-xl text-gray-500 hover:bg-piwva-warm text-xs font-medium transition-colors">
+            <button className="flex items-center gap-1.5 flex-1 justify-center py-1.5 rounded-xl text-gray-500 hover:bg-piwva-sage/15 hover:text-piwva-sage text-xs font-medium transition-colors">
               <ImageIcon size={14} className="text-piwva-sage" /> Photo
             </button>
-            <button className="flex items-center gap-1.5 flex-1 justify-center py-1.5 rounded-xl text-gray-500 hover:bg-piwva-warm text-xs font-medium transition-colors">
+            <button className="flex items-center gap-1.5 flex-1 justify-center py-1.5 rounded-xl text-gray-500 hover:bg-piwva-peach/15 hover:text-piwva-peach text-xs font-medium transition-colors">
               <Video size={14} className="text-piwva-brown" /> Video
             </button>
-            <button className="flex items-center gap-1.5 flex-1 justify-center py-1.5 rounded-xl text-gray-500 hover:bg-piwva-warm text-xs font-medium transition-colors">
+            <button className="flex items-center gap-1.5 flex-1 justify-center py-1.5 rounded-xl text-gray-500 hover:bg-blue-500/15 hover:text-blue-500 dark:hover:text-blue-400 text-xs font-medium transition-colors">
               <Tag size={14} className="text-blue-500" /> Tag
             </button>
           </div>
@@ -230,9 +232,30 @@ function CreatePostBox() {
 }
 
 export function CommunityFeed() {
+  const { t } = useLanguage();
   const [activeSource, setActiveSource] = useState("All Posts");
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeSort, setActiveSort] = useState("Latest");
+
+  const filteredPosts = COMMUNITY_POSTS.filter((post) => {
+    const matchSource =
+      activeSource === "All Posts" ||
+      (activeSource === "Parents" && post.user.role === "Parent") ||
+      (activeSource === "Authority" &&
+        (post.verifiedType === "authority" || post.user.role === "Authority")) ||
+      (activeSource === "Doctors" &&
+        (post.verifiedType === "expert" || post.user.role === "Verified Expert"));
+
+    const matchCategory =
+      activeCategory === "All" ||
+      post.category.toLowerCase().includes(activeCategory.toLowerCase());
+
+    return matchSource && matchCategory;
+  }).sort((a, b) => {
+    if (activeSort === "Popular") return b.likes - a.likes;
+    if (activeSort === "Trending") return b.comments + b.shares - (a.comments + a.shares);
+    return 0;
+  });
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -242,18 +265,18 @@ export function CommunityFeed() {
           {/* Section Title */}
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-xl bg-piwva-sage/15 flex items-center justify-center">
-              <Sparkles size={20} className="text-piwva-sage" />
+              <Star size={20} className="text-piwva-sage" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-gray-800">Community Feed</h2>
-              <p className="text-sm text-gray-400">Share, learn, and connect with parents</p>
+              <h2 className="text-xl font-bold text-gray-800">{t("Community Feed", "Community Feed")}</h2>
+              <p className="text-sm text-gray-400">{t("Parents-দের সাথে শেয়ার করুন, জানুন ও কানেক্ট থাকুন", "Share, learn, and connect with parents")}</p>
             </div>
           </div>
 
           {/* Filters */}
           <div className="mb-5 space-y-3">
             {/* Source Filter */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide">
+            <div className="flex items-center gap-2 overflow-x-auto py-1.5 scrollbar-hide">
               {sourceFilters.map((f) => (
                 <button
                   key={f}
@@ -267,7 +290,7 @@ export function CommunityFeed() {
 
             {/* Category + Sort */}
             <div className="flex items-center gap-2 justify-between">
-              <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide flex-1">
+              <div className="flex items-center gap-2 overflow-x-auto py-1.5 scrollbar-hide flex-1">
                 {categoryFilters.map((f) => (
                   <button
                     key={f}
@@ -286,7 +309,7 @@ export function CommunityFeed() {
                     className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
                       activeSort === s.label
                         ? "bg-piwva-sage text-white"
-                        : "text-gray-500 hover:bg-piwva-warm"
+                        : "text-gray-500 hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-800 dark:hover:text-white"
                     }`}
                   >
                     <s.icon size={12} />
@@ -301,16 +324,22 @@ export function CommunityFeed() {
           <CreatePostBox />
 
           {/* Posts */}
-          <div className="space-y-0">
-            {COMMUNITY_POSTS.map((post, i) => (
-              <PostCard key={post.id} post={post} index={i} />
-            ))}
+          <div className="flex flex-col gap-3">
+            {filteredPosts.length > 0 ? (
+              filteredPosts.map((post, i) => (
+                <PostCard key={post.id} post={post} index={i} />
+              ))
+            ) : (
+              <div className="liquid-card rounded-3xl p-10 text-center text-gray-500 text-sm">
+                {t("এই ফিল্টারে কোনো Post পাওয়া যায়নি।", "No posts found for this filter.")}
+              </div>
+            )}
           </div>
 
           {/* Load More */}
           <div className="text-center mt-8">
             <button className="liquid-glass-btn flex items-center gap-2 mx-auto px-6 py-3 rounded-full text-gray-700 dark:text-gray-200 font-semibold hover:text-piwva-sage">
-              Load More Posts
+              {t("আরও Post দেখুন", "Load More Posts")}
               <ChevronDown size={16} />
             </button>
           </div>
@@ -326,17 +355,17 @@ export function CommunityFeed() {
             className="bg-gradient-to-br from-piwva-sage/95 to-piwva-green/95 backdrop-blur-xl border border-white/40 rounded-3xl p-5 text-white mb-4 shadow-xl shadow-piwva-sage/25"
           >
             <div className="flex items-center gap-2 mb-3">
-              <Sparkles size={20} />
-              <span className="font-bold">AI Baby Assistant</span>
+              <Star size={20} />
+              <span className="font-bold">{t("AI Baby Assistant", "AI Baby Assistant")}</span>
             </div>
-            <p className="text-sm text-white/85 mb-4">Get personalized baby care guidance powered by AI.</p>
+            <p className="text-sm text-white/85 mb-4">{t("AI-এর মাধ্যমে আপনার শিশুর বয়স অনুযায়ী Baby Care গাইড নিন।", "Get personalized baby care guidance powered by AI.")}</p>
             <input
               type="text"
-              placeholder="Ask anything about baby care..."
+              placeholder={t("Baby Care নিয়ে যেকোনো প্রশ্ন করুন...", "Ask anything about baby care...")}
               className="w-full h-9 px-3.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/35 text-sm text-white placeholder:text-white/65 outline-none focus:bg-white/30 mb-3"
             />
             <button className="w-full h-9 rounded-full bg-white text-piwva-sage font-semibold text-sm hover:bg-white/90 transition-colors shadow-sm">
-              Ask AI Assistant
+              {t("AI-কে জিজ্ঞাসা করুন", "Ask AI Assistant")}
             </button>
           </motion.div>
 
@@ -349,7 +378,7 @@ export function CommunityFeed() {
           >
             <h3 className="font-bold text-gray-800 mb-3 flex items-center gap-2">
               <TrendingUp size={16} className="text-piwva-peach" />
-              Trending Topics
+              {t("জনপ্রিয় টপিক", "Trending Topics")}
             </h3>
             {["#tummytime", "#breastfeeding", "#solidfoods", "#teething", "#sleeptraining"].map((tag) => (
               <div key={tag} className="flex items-center justify-between py-2 border-b border-piwva-beige/30 last:border-0">
@@ -366,11 +395,11 @@ export function CommunityFeed() {
             transition={{ delay: 0.5 }}
             className="liquid-card rounded-3xl p-4"
           >
-            <h3 className="font-bold text-gray-800 mb-3">Quick Access</h3>
+            <h3 className="font-bold text-gray-800 mb-3">{t("দ্রুত অ্যাক্সেস", "Quick Access")}</h3>
             {[
-              { emoji: "🛒", label: "Shop Baby Products", href: "/products" },
-              { emoji: "🚨", label: "Emergency Guide", href: "/emergency" },
-              { emoji: "👶", label: "Baby Milestones", href: "/emergency?age=0-3" },
+              { emoji: "🛒", label: t("Baby Products দেখুন", "Shop Baby Products"), href: "/products" },
+              { emoji: "🚨", label: t("Health ও Emergency গাইড", "Emergency Guide"), href: "/emergency" },
+              { emoji: "👶", label: t("শিশুর বিকাশ (Milestones)", "Baby Milestones"), href: "/emergency?age=0-3" },
               { emoji: "🤖", label: "AI Assistant", href: "/ai-assistant" },
             ].map((item) => (
               <a key={item.href} href={item.href} className="flex items-center gap-3 py-2.5 text-sm text-gray-600 hover:text-piwva-sage transition-colors border-b border-piwva-beige/30 last:border-0">

@@ -3,11 +3,13 @@ import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Minus, Plus, Trash2, ArrowRight, Sparkles, Heart } from "lucide-react";
+import { X, Minus, Plus, Trash2, ArrowRight, Star, Heart } from "lucide-react";
 import { useBag } from "@/context/BagContext";
+import { useLanguage } from "@/context/LanguageContext";
 import { CssBag } from "@/components/bag/CssBag";
 
 export function ShoppingBag() {
+  const { t } = useLanguage();
   const {
     items,
     isOpen,
@@ -217,7 +219,7 @@ export function ShoppingBag() {
                     height: "80px",
                   }}
                 >
-                  <Sparkles className="w-16 h-16 text-yellow-300 drop-shadow-[0_0_12px_rgba(255,225,100,0.9)] animate-spin" />
+                  <Star className="w-16 h-16 text-yellow-300 drop-shadow-[0_0_12px_rgba(255,225,100,0.9)] animate-spin" />
                   <Heart className="absolute w-8 h-8 text-piwva-peach fill-piwva-peach animate-ping" />
                 </motion.div>
               )}
@@ -339,9 +341,9 @@ export function ShoppingBag() {
                     <CssBag size="sm" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-base leading-tight">Your Baby Bag</h3>
+                    <h3 className="font-bold text-base leading-tight">{t("আপনার Baby Bag", "Your Baby Bag")}</h3>
                     <p className="text-[11px] text-white/80">
-                      {totalCount} {totalCount === 1 ? "item" : "items"} selected
+                      {totalCount} {t("টি আইটেম সিলেক্ট করা", totalCount === 1 ? "item selected" : "items selected")}
                     </p>
                   </div>
                 </div>
@@ -360,14 +362,14 @@ export function ShoppingBag() {
                     <div className="w-20 h-20 rounded-3xl bg-piwva-warm flex items-center justify-center mb-4 shadow-inner">
                       <CssBag size="md" />
                     </div>
-                    <p className="text-gray-600 font-bold text-sm">Your bag is empty</p>
-                    <p className="text-gray-400 text-xs mt-1">Explore our gentle baby care products</p>
+                    <p className="text-gray-600 font-bold text-sm">{t("আপনার Bag এখন খালি", "Your bag is empty")}</p>
+                    <p className="text-gray-400 text-xs mt-1">{t("আমাদের নিরাপদ Baby Care Products ঘুরে দেখুন", "Explore our gentle baby care products")}</p>
                     <Link
                       href="/products"
                       onClick={toggleBag}
                       className="mt-4 px-4 py-2 rounded-xl bg-piwva-sage text-white text-xs font-semibold hover:bg-piwva-green transition-colors"
                     >
-                      Browse Products
+                      {t("Products দেখুন", "Browse Products")}
                     </Link>
                   </div>
                 ) : (
@@ -424,17 +426,17 @@ export function ShoppingBag() {
               {items.length > 0 && (
                 <div className="bag-drawer-footer p-4 border-t border-piwva-beige/60 bg-white">
                   <div className="flex items-center justify-between text-xs text-gray-500 mb-2">
-                    <span>Subtotal</span>
+                    <span>{t("Subtotal", "Subtotal")}</span>
                     <span className="font-bold text-gray-800">৳{totalPrice.toLocaleString()}</span>
                   </div>
                   <div className="flex items-center justify-between text-xs text-gray-500 mb-3">
-                    <span>Delivery</span>
+                    <span>{t("Delivery চার্জ", "Delivery")}</span>
                     <span className="text-piwva-sage font-semibold">
-                      {totalPrice >= 999 ? "Free" : "৳60"}
+                      {totalPrice >= 999 ? t("ফ্রি", "Free") : "৳60"}
                     </span>
                   </div>
                   <div className="flex items-center justify-between font-bold text-base text-gray-800 mb-4 pt-2 border-t border-piwva-beige/40">
-                    <span>Total</span>
+                    <span>{t("সর্বমোট (Total)", "Total")}</span>
                     <span className="text-piwva-sage font-extrabold text-lg">
                       ৳{(totalPrice + (totalPrice >= 999 ? 0 : 60)).toLocaleString()}
                     </span>

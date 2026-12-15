@@ -3,16 +3,19 @@ import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { Heart, Users, ShieldCheck, Sparkles, ArrowRight, Baby } from "lucide-react";
-
-const stats = [
-  { icon: Users, value: "50K+", label: "Parents" },
-  { icon: Heart, value: "200K+", label: "Posts Shared" },
-  { icon: ShieldCheck, value: "100%", label: "Safe Products" },
-  { icon: Baby, value: "5K+", label: "Baby Guides" },
-];
+import { Heart, Users, ShieldCheck, Star, ArrowRight, Baby } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function HeroSection() {
+  const { t } = useLanguage();
+
+  const stats = [
+    { icon: Users, value: "50K+", label: t("Parents", "Parents") },
+    { icon: Heart, value: "200K+", label: t("শেয়ার করা Post", "Posts Shared") },
+    { icon: ShieldCheck, value: "100%", label: t("নিরাপদ Products", "Safe Products") },
+    { icon: Baby, value: "5K+", label: t("Baby Care গাইড", "Baby Guides") },
+  ];
+
   return (
     <section className="relative overflow-hidden hero-gradient pt-10 pb-16 md:pt-32 md:pb-24">
       {/* Background Blobs */}
@@ -76,8 +79,8 @@ export function HeroSection() {
             transition={{ duration: 0.5 }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-piwva-sage/15 border border-piwva-sage/30 text-piwva-sage text-sm font-medium mb-6"
           >
-            <Sparkles size={14} />
-            <span>Gentle, Natural, Thoughtful Baby Care</span>
+            <Star size={14} />
+            <span>{t("সোনামণির কোমল ও প্রাকৃতিক যত্ন", "Gentle, Natural, Thoughtful Baby Care")}</span>
           </motion.div>
 
           {/* Headline */}
@@ -87,8 +90,8 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-4xl sm:text-5xl md:text-6xl font-display font-bold text-gray-800 leading-tight mb-6"
           >
-            Caring for Every{" "}
-            <span className="gradient-text">Little Beginning</span>
+            {t("প্রতিটি ছোট", "Caring for Every")}{" "}
+            <span className="gradient-text">{t("শুরুর যত্নে", "Little Beginning")}</span>
           </motion.h1>
 
           <motion.p
@@ -97,8 +100,10 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg text-gray-500 leading-relaxed mb-10 max-w-2xl mx-auto"
           >
-            Join thousands of parents sharing experiences, discovering quality baby products,
-            and accessing trusted age-based baby care guides — all in one place.
+            {t(
+              "হাজারো Parents-এর সাথে আপনার অভিজ্ঞতা শেয়ার করুন, সেরা Quality-র Baby Products কিনুন এবং শিশুর বয়স অনুযায়ী নির্ভরযোগ্য Care Guide পান — সবকিছু এক জায়গায়।",
+              "Join thousands of parents sharing experiences, discovering quality baby products, and accessing trusted age-based baby care guides — all in one place."
+            )}
           </motion.p>
 
           {/* CTA Buttons */}
@@ -112,7 +117,7 @@ export function HeroSection() {
               href="/products"
               className="flex items-center gap-2 h-12 px-8 rounded-full bg-gradient-to-r from-piwva-sage to-piwva-green text-white font-semibold shadow-lg shadow-piwva-sage/30 border border-white/40 hover:shadow-xl hover:shadow-piwva-sage/40 transition-all hover:scale-105"
             >
-              Shop Baby Products
+              {t("Baby Products দেখুন", "Shop Baby Products")}
               <ArrowRight size={18} />
             </Link>
             <Link
@@ -120,7 +125,7 @@ export function HeroSection() {
               className="liquid-glass-btn flex items-center gap-2 h-12 px-8 rounded-full text-gray-800 dark:text-white font-semibold hover:text-piwva-sage"
             >
               <ShieldCheck size={18} />
-              Baby Care Guide
+              {t("Baby Care গাইড", "Baby Care Guide")}
             </Link>
           </motion.div>
 

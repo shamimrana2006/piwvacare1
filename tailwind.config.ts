@@ -74,8 +74,8 @@ const config: Config = {
         "4xl": "2rem",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        display: ["var(--font-playfair)", "Georgia", "serif"],
+        sans: ["'Nunito'", "'Baloo Da 2'", "system-ui", "sans-serif"],
+        display: ["'Nunito'", "'Baloo Da 2'", "sans-serif"],
       },
       keyframes: {
         "accordion-down": {

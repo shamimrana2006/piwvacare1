@@ -13,6 +13,7 @@ const LiIcon = ({ size = 18, style }: { size?: number; style?: React.CSSProperti
 const TwIcon = ({ size = 18, style }: { size?: number; style?: React.CSSProperties }) => <svg viewBox="0 0 24 24" width={size} height={size} style={style} className="fill-current"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 5.886zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>;
 const YtIcon = ({ size = 18, style }: { size?: number; style?: React.CSSProperties }) => <svg viewBox="0 0 24 24" width={size} height={size} style={style} className="fill-current"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>;
 import { Footer } from "@/components/layout/Footer";
+import { useLanguage } from "@/context/LanguageContext";
 
 const settingsTabs = [
   { id: "account", label: "Account", icon: User },
@@ -61,6 +62,7 @@ function ToggleSwitch({ checked, onChange }: { checked: boolean; onChange: (v: b
 }
 
 export default function SettingsPage() {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState("account");
   const [saved, setSaved] = useState(false);
   const [name, setName] = useState("Sarah Parent");
@@ -93,8 +95,8 @@ export default function SettingsPage() {
     <div className="pt-2 md:pt-20 min-h-screen">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="mb-8">
-          <h1 className="text-2xl font-bold text-gray-800">Settings</h1>
-          <p className="text-gray-500 text-sm mt-1">Manage your account, baby info, and preferences</p>
+          <h1 className="text-2xl font-bold text-gray-800">{t("Settings", "Settings")}</h1>
+          <p className="text-gray-500 text-sm mt-1">{t("আপনার Account, Baby তথ্য ও পছন্দসমূহ ম্যানেজ করুন", "Manage your account, baby info, and preferences")}</p>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-6">
@@ -170,7 +172,7 @@ export default function SettingsPage() {
                         }`}
                       >
                         <Save size={15} />
-                        {saved ? "Saved!" : "Save Changes"}
+                        {saved ? t("সেভ হয়েছে!", "Saved!") : t("পরিবর্তন সেভ করুন", "Save Changes")}
                       </button>
                     </div>
 

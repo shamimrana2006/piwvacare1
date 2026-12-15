@@ -86,7 +86,7 @@ body {
     radial-gradient(at 50% 80%, rgba(168, 197, 214, 0.14) 0px, transparent 55%);
   background-attachment: fixed;
   color: #2D2015;
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Nunito', 'Baloo Da 2', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.35s ease, color 0.35s ease;
@@ -138,10 +138,20 @@ html.dark .bg-piwva-warm {
 }
 html.dark .post-card,
 html.dark .product-card,
-html.dark .info-card,
+html.dark .info-card {
+  background: linear-gradient(
+    145deg,
+    rgba(28, 36, 32, 0.82) 0%,
+    rgba(19, 25, 22, 0.72) 100%
+  ) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow:
+    0 14px 36px -10px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.12) !important;
+}
 html.dark .piwva-bag-drawer,
 html.dark .bag-drawer-footer {
-  background-color: #161D1A !important;
+  background: #161D1A !important;
   border-color: rgba(255, 255, 255, 0.1) !important;
 }
 html.dark .bag-item {
@@ -582,7 +592,7 @@ body,
     0 10px 30px -8px rgba(45, 32, 21, 0.08),
     inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
   transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  margin-bottom: 20px;
+  margin-bottom: 0;
 }
 
 .post-card:hover {
@@ -736,7 +746,7 @@ body,
   background: linear-gradient(135deg, rgb(var(--piwva-accent-rgb)), rgb(var(--piwva-accent-dark-rgb)));
   color: white;
   border-color: rgba(255, 255, 255, 0.5);
-  box-shadow: 0 6px 16px rgb(var(--piwva-accent-rgb) / 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  box-shadow: none;
 }
 
 /* ============ MOBILE MENU ============ */
@@ -920,8 +930,8 @@ input[type="range"]::-webkit-slider-thumb:hover {
   pointer-events: none;
   background: radial-gradient(
     240px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(255, 255, 255, 0.65) 0%,
-    rgba(255, 255, 255, 0.18) 32%,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.06) 35%,
     transparent 70%
   );
   opacity: 0;
@@ -1008,13 +1018,21 @@ input[type="range"]::-webkit-slider-thumb:hover {
 .liquid-glass-btn:hover {
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.55) 0%,
-    rgba(255, 255, 255, 0.26) 100%
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.12) 100%
   );
   transform: translateY(-1.5px) scale(1.06);
   box-shadow:
-    0 8px 20px rgba(123, 158, 135, 0.2),
-    inset 0 1.5px 1px rgba(255, 255, 255, 1);
+    0 6px 16px rgba(123, 158, 135, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+html.dark .liquid-glass-btn:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
 }
 
 .liquid-glass-btn:active {

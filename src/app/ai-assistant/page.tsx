@@ -1,9 +1,10 @@
 "use client";
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, Send, Baby, AlertTriangle, Info, ChevronRight } from "lucide-react";
+import { Star, Send, Baby, AlertTriangle, Info, ChevronRight } from "lucide-react";
 import { AGE_GROUPS } from "@/lib/data";
 import { Footer } from "@/components/layout/Footer";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface Message {
   role: "user" | "ai";
@@ -40,7 +41,7 @@ function TypingIndicator() {
   return (
     <div className="flex items-end gap-2 mb-4">
       <div className="w-8 h-8 rounded-full bg-gradient-to-br from-piwva-sage to-piwva-green flex items-center justify-center flex-shrink-0">
-        <Sparkles size={14} className="text-white" />
+        <Star size={14} className="text-white" />
       </div>
       <div className="bg-white border border-piwva-beige/60 rounded-2xl rounded-bl-sm px-4 py-3">
         <div className="flex gap-1.5">
@@ -59,6 +60,7 @@ function TypingIndicator() {
 }
 
 export default function AIAssistantPage() {
+  const { t } = useLanguage();
   const [selectedAge, setSelectedAge] = useState("");
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -119,13 +121,13 @@ export default function AIAssistantPage() {
         {/* Header */}
         <div className="flex items-center gap-4 mb-6">
           <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-piwva-sage to-piwva-green flex items-center justify-center shadow-lg shadow-piwva-sage/30">
-            <Sparkles size={24} className="text-white" />
+            <Star size={24} className="text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-gray-800">AI Baby Care Assistant</h1>
+            <h1 className="text-2xl font-bold text-gray-800">{t("AI Baby Care Assistant", "AI Baby Care Assistant")}</h1>
             <p className="text-gray-500 text-sm flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-green-500 inline-block" />
-              Online · Educational guidance only
+              {t("Online · শুধুমাত্র শিক্ষামূলক গাইডের জন্য", "Online · Educational guidance only")}
             </p>
           </div>
         </div>
@@ -134,7 +136,7 @@ export default function AIAssistantPage() {
         <div className="liquid-card mb-5 p-4 rounded-3xl">
           <p className="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
             <Baby size={16} className="text-piwva-sage" />
-            Select your baby's age for personalized guidance:
+            {t("পার্সোনালাইজড পরামর্শের জন্য শিশুর বয়স সিলেক্ট করুন:", "Select your baby's age for personalized guidance:")}
           </p>
           <div className="flex flex-wrap gap-2">
             {AGE_GROUPS.map((ag) => (
@@ -152,10 +154,14 @@ export default function AIAssistantPage() {
         </div>
 
         {/* Emergency Notice */}
-        <div className="flex items-center gap-3 p-3 bg-red-50 border border-red-200 rounded-xl mb-5">
-          <AlertTriangle size={16} className="text-red-500 flex-shrink-0" />
-          <p className="text-xs text-red-600">
-            <strong>Emergency:</strong> If your baby shows signs of a medical emergency, call local emergency services immediately. Do not rely on AI responses.
+        <div className="flex items-center gap-3 p-3 bg-rose-500/10 border border-rose-500/25 rounded-xl mb-5">
+          <AlertTriangle size={16} className="text-rose-500 flex-shrink-0" />
+          <p className="text-xs text-rose-700 dark:text-rose-300">
+            <strong>{t("জরুরি:", "Emergency:")}</strong>{" "}
+            {t(
+              "শিশুর মধ্যে জরুরি মেডিকেল লক্ষণ দেখা দিলে সাথে সাথে 999 বা স্থানীয় জরুরি সেবায় কল করুন। AI উত্তরের উপর নির্ভর করবেন না।",
+              "If your baby shows signs of a medical emergency, call local emergency services immediately. Do not rely on AI responses."
+            )}
           </p>
         </div>
 
@@ -167,7 +173,7 @@ export default function AIAssistantPage() {
               <div key={i} className={`flex items-end gap-2 mb-4 ${msg.role === "user" ? "flex-row-reverse" : ""}`}>
                 {msg.role === "ai" && (
                   <div className="w-8 h-8 rounded-full bg-gradient-to-br from-piwva-sage to-piwva-green flex items-center justify-center flex-shrink-0">
-                    <Sparkles size={14} className="text-white" />
+                    <Star size={14} className="text-white" />
                   </div>
                 )}
                 <div className={`max-w-[80%] ${msg.role === "user" ? "" : ""}`}>
@@ -226,7 +232,7 @@ export default function AIAssistantPage() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) sendMessage(input); }}
-                placeholder="Ask about baby care, feeding, sleep, development..."
+                placeholder={t("Baby Care, Feeding, ঘুম বা বিকাশ নিয়ে প্রশ্ন লিখুন...", "Ask about baby care, feeding, sleep, development...")}
                 className="flex-1 h-11 px-4 rounded-xl bg-piwva-warm border border-piwva-beige text-sm outline-none focus:border-piwva-sage"
                 disabled={isTyping}
               />
@@ -241,7 +247,7 @@ export default function AIAssistantPage() {
             </div>
             <p className="text-xs text-gray-400 mt-2 flex items-center gap-1">
               <Info size={11} />
-              AI responses are for educational purposes only. Not a substitute for medical advice.
+              {t("AI উত্তর শুধুমাত্র তথ্যের জন্য। এটি Doctor-এর পরামর্শের বিকল্প নয়।", "AI responses are for educational purposes only. Not a substitute for medical advice.")}
             </p>
           </div>
         </div>

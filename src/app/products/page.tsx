@@ -1,189 +1,179 @@
 "use client";
-import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { Search, SlidersHorizontal, ChevronDown, X } from "lucide-react";
-import { ProductCard } from "@/components/products/ProductCard";
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+import { ChevronLeft, ChevronRight, Bell, Star, ShieldCheck, Leaf } from "lucide-react";
 import { Footer } from "@/components/layout/Footer";
-import { PRODUCTS, PRODUCT_CATEGORIES, AGE_GROUPS } from "@/lib/data";
-
-const sortOptions = ["Recommended", "Price: Low to High", "Price: High to Low", "Rating", "New Arrivals", "Best Selling"];
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function ProductsPage() {
-  const [search, setSearch] = useState("");
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
-  const [selectedAges, setSelectedAges] = useState<string[]>([]);
-  const [priceRange, setPriceRange] = useState([0, 10000]);
-  const [sort, setSort] = useState("Recommended");
-  const [filterOpen, setFilterOpen] = useState(false);
+  const { t } = useLanguage();
+  const [current, setCurrent] = useState(0);
+  const [notified, setNotified] = useState(false);
 
-  const toggleCategory = (cat: string) => {
-    setSelectedCategories((prev) =>
-      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]
-    );
-  };
+  const upcomingSlides = [
+    {
+      id: 1,
+      badge: t("শীঘ্রই আসছে", "Upcoming Launch"),
+      title: t("Piwva জেন্টল কেয়ার কালেকশন", "Piwva Gentle Care Essentials"),
+      subtitle: t(
+        "আমাদের নিজস্ব Organic Baby Care কালেকশন খুব শীঘ্রই আসছে। শিশুর কোমল ত্বকের জন্য সম্পূর্ণ প্রাকৃতিক ও Dermatologically টেস্টেড।",
+        "Our signature organic baby care collection is thoughtfully crafted and arriving soon. Pure, natural, and dermatologically tested for every little beginning."
+      ),
+      image:
+        "https://images.unsplash.com/photo-1522771930-78848d9293e8?w=900&h=600&fit=crop",
+      tag: t("শীঘ্রই আসছে", "Coming Soon"),
+      icon: Star,
+    },
+    {
+      id: 2,
+      badge: t("১০০% Baby-Safe", "100% Baby-Safe"),
+      title: t("খাঁটি প্রাকৃতিক উপাদানে তৈরি", "Crafted with Pure Natural Ingredients"),
+      subtitle: t(
+        "কোনো ক্ষতিকর কেমিক্যাল ছাড়া, সুপার-সফট Organic উপাদান এবং Pediatrician-অনুমোদিত যত্ন—বিশেষ করে নবজাতকের সংবেদনশীল ত্বকের জন্য।",
+        "Zero harsh chemicals, ultra-soft organic materials, and pediatrician-approved care designed specifically for sensitive newborn skin."
+      ),
+      image:
+        "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=900&h=600&fit=crop",
+      tag: t("Organic ফর্মুলা", "Organic Formula"),
+      icon: Leaf,
+    },
+    {
+      id: 3,
+      badge: t("লিমিটেড ফার্স্ট ড্রপ", "Limited First Drop"),
+      title: t("সবার আগে Piwva-র অভিজ্ঞতা নিন", "Be the First to Experience Piwva"),
+      subtitle: t(
+        "আমাদের প্রথম কালেকশনের জন্য অপেক্ষায় থাকুন। ভালোবাসা আর নিরাপত্তাকে সবার আগে রেখে তৈরি সেরা Baby Care Products।",
+        "Stay tuned for our inaugural release. Quality baby care essentials curated with love and safety first."
+      ),
+      image:
+        "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=900&h=600&fit=crop",
+      tag: t("খুব শীঘ্রই লঞ্চ হচ্ছে", "Launching Soon"),
+      icon: ShieldCheck,
+    },
+  ];
 
-  const toggleAge = (age: string) => {
-    setSelectedAges((prev) =>
-      prev.includes(age) ? prev.filter((a) => a !== age) : [...prev, age]
-    );
-  };
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % upcomingSlides.length);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, []);
 
-  const filtered = PRODUCTS.filter((p) => {
-    const matchSearch = !search || p.name.toLowerCase().includes(search.toLowerCase()) || p.category.toLowerCase().includes(search.toLowerCase());
-    const matchCat = selectedCategories.length === 0 || selectedCategories.includes(p.category);
-    const matchAge = selectedAges.length === 0 || selectedAges.some((a) => p.ageGroup.includes(a.replace("–", "–")));
-    const price = p.discountPrice ?? p.price;
-    const matchPrice = price >= priceRange[0] && price <= priceRange[1];
-    return matchSearch && matchCat && matchAge && matchPrice;
-  });
+  const prevSlide = () =>
+    setCurrent((prev) => (prev - 1 + upcomingSlides.length) % upcomingSlides.length);
+  const nextSlide = () =>
+    setCurrent((prev) => (prev + 1) % upcomingSlides.length);
+
+  const slide = upcomingSlides[current];
+  const SlideIcon = slide.icon;
 
   return (
-    <div className="min-h-screen">
-      {/* Header */}
-      <section className="bg-gradient-to-b from-piwva-warm to-transparent pt-8 md:pt-28 pb-10 px-4">
-        <div className="max-w-7xl mx-auto text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-3xl md:text-4xl font-display font-bold text-gray-800 mb-3"
-          >
-            Baby Care Products
-          </motion.h1>
-          <p className="text-gray-500 mb-6">Quality, safe products for every stage of your baby's journey</p>
-
-          {/* Search Bar */}
-          <div className="relative max-w-xl mx-auto">
-            <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
-            <input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              type="text"
-              placeholder="Search products, brands, categories..."
-              className="liquid-card w-full h-12 pl-11 pr-4 rounded-full text-sm outline-none focus:ring-2 focus:ring-piwva-sage/30"
-            />
-            {search && (
-              <button onClick={() => setSearch("")} className="absolute right-4 top-1/2 -translate-y-1/2">
-                <X size={16} className="text-gray-400" />
-              </button>
-            )}
-          </div>
-        </div>
-      </section>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        {/* Age Group Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-6">
-          <span className="text-sm font-semibold text-gray-600 flex-shrink-0">Age:</span>
-          {AGE_GROUPS.map((ag) => (
-            <button
-              key={ag.id}
-              onClick={() => toggleAge(ag.label)}
-              className={`filter-pill flex-shrink-0 text-xs ${
-                selectedAges.includes(ag.label) ? "active" : ""
-              }`}
-            >
-              <span>{ag.emoji}</span>
-              {ag.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex gap-6">
-          {/* Sidebar Filters (Desktop) */}
-          <aside className="hidden lg:block w-60 flex-shrink-0 space-y-5">
-            {/* Categories */}
-            <div className="liquid-card rounded-3xl p-4">
-              <h3 className="font-bold text-gray-800 mb-3 text-sm">Categories</h3>
-              <div className="space-y-2">
-                {PRODUCT_CATEGORIES.map((cat) => (
-                  <label key={cat} className="flex items-center gap-2.5 cursor-pointer group">
-                    <input
-                      type="checkbox"
-                      checked={selectedCategories.includes(cat)}
-                      onChange={() => toggleCategory(cat)}
-                      className="w-4 h-4 rounded border-piwva-beige accent-piwva-sage"
-                    />
-                    <span className="text-sm text-gray-600 group-hover:text-piwva-sage transition-colors">{cat}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            {/* Price Range */}
-            <div className="liquid-card rounded-3xl p-4">
-              <h3 className="font-bold text-gray-800 mb-3 text-sm">Price Range</h3>
-              <div className="flex items-center justify-between mb-3 text-xs text-gray-500">
-                <span>৳{priceRange[0].toLocaleString()}</span>
-                <span>৳{priceRange[1].toLocaleString()}</span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={10000}
-                step={100}
-                value={priceRange[1]}
-                onChange={(e) => setPriceRange([priceRange[0], parseInt(e.target.value)])}
-                className="w-full"
-              />
-            </div>
-
-            {/* Clear Filters */}
-            {(selectedCategories.length > 0 || selectedAges.length > 0) && (
-              <button
-                onClick={() => { setSelectedCategories([]); setSelectedAges([]); }}
-                className="w-full h-9 rounded-xl border-2 border-dashed border-piwva-peach text-piwva-peach text-sm font-medium hover:bg-piwva-peach/10 transition-colors"
+    <div className="min-h-screen flex flex-col">
+      <main className="flex-1 pt-8 md:pt-28 pb-16 px-4 sm:px-6 lg:px-8 flex items-center">
+        <div className="max-w-6xl mx-auto w-full">
+          {/* Single Upcoming Product Banner Slider */}
+          <div className="liquid-card relative rounded-[2rem] overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={slide.id}
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -24 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className="grid md:grid-cols-2 items-center min-h-[400px] md:min-h-[440px]"
               >
-                Clear All Filters
-              </button>
-            )}
-          </aside>
+                {/* Left Content */}
+                <div className="p-7 sm:p-10 md:p-12 flex flex-col justify-center">
+                  <div className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-piwva-sage/15 border border-piwva-sage/30 text-piwva-sage text-xs font-semibold mb-5">
+                    <SlideIcon size={13} />
+                    <span>{slide.badge}</span>
+                  </div>
 
-          {/* Product Grid */}
-          <div className="flex-1 min-w-0">
-            {/* Top Bar */}
-            <div className="flex items-center justify-between mb-5">
-              <p className="text-sm text-gray-500">
-                <span className="font-bold text-gray-800">{filtered.length}</span> products found
-              </p>
-              <div className="flex items-center gap-3">
-                {/* Mobile Filter Button */}
-                <button
-                  onClick={() => setFilterOpen(!filterOpen)}
-                  className="lg:hidden flex items-center gap-1.5 px-3 py-2 rounded-xl border border-piwva-beige text-sm font-medium text-gray-600 hover:border-piwva-sage"
-                >
-                  <SlidersHorizontal size={15} />
-                  Filter
-                </button>
-                {/* Sort */}
-                <div className="relative">
-                  <select
-                    value={sort}
-                    onChange={(e) => setSort(e.target.value)}
-                    className="h-9 pl-3 pr-8 rounded-xl border border-piwva-beige text-sm text-gray-600 outline-none focus:border-piwva-sage bg-white appearance-none cursor-pointer"
-                  >
-                    {sortOptions.map((o) => <option key={o} value={o}>{o}</option>)}
-                  </select>
-                  <ChevronDown size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+                  <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-gray-800 leading-tight mb-4">
+                    {slide.title}
+                  </h1>
+
+                  <p className="text-sm sm:text-base text-gray-600 leading-relaxed mb-7 max-w-lg">
+                    {slide.subtitle}
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      onClick={() => setNotified(true)}
+                      className={`inline-flex items-center gap-2 h-11 px-6 rounded-full text-sm font-semibold transition-all ${
+                        notified
+                          ? "bg-piwva-green text-white shadow-md"
+                          : "bg-gradient-to-r from-piwva-sage to-piwva-green text-white shadow-lg shadow-piwva-sage/25 hover:scale-105 active:scale-95"
+                      }`}
+                    >
+                      <Bell size={15} />
+                      <span>{notified ? t("আপনাকে জানানো হবে!", "We'll Notify You!") : t("লঞ্চ হলে আমাকে জানান", "Notify Me on Launch")}</span>
+                    </button>
+
+                    <span className="px-4 py-2.5 rounded-full text-xs font-semibold text-gray-600 dark:text-gray-300 bg-white/50 dark:bg-white/10 border border-white/70 dark:border-white/15">
+                      {slide.tag}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </div>
 
-            {filtered.length === 0 ? (
-              <div className="text-center py-16">
-                <div className="text-5xl mb-4">🔍</div>
-                <p className="text-gray-500 font-medium">No products found</p>
-                <p className="text-gray-400 text-sm mt-1">Try adjusting your filters</p>
-              </div>
-            ) : (
-              <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
-                {filtered.map((product, i) => (
-                  <ProductCard key={product.id} product={product} index={i} />
+                {/* Right Image */}
+                <div className="relative h-64 sm:h-80 md:h-full min-h-[280px] overflow-hidden m-3 md:m-4 rounded-3xl">
+                  <Image
+                    src={slide.image}
+                    alt={slide.title}
+                    fill
+                    className="object-cover"
+                    priority
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+                  <div className="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-full bg-white/75 dark:bg-black/50 backdrop-blur-md text-xs font-semibold text-gray-800 dark:text-white border border-white/60">
+                    Upcoming Collection
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Slider Controls */}
+            <div className="flex items-center justify-between px-7 sm:px-10 md:px-12 pb-6 pt-2">
+              {/* Dots */}
+              <div className="flex items-center gap-2">
+                {upcomingSlides.map((s, idx) => (
+                  <button
+                    key={s.id}
+                    onClick={() => setCurrent(idx)}
+                    aria-label={`Slide ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      current === idx
+                        ? "w-7 bg-piwva-sage"
+                        : "w-2 bg-gray-400/40 hover:bg-piwva-sage/60"
+                    }`}
+                  />
                 ))}
               </div>
-            )}
+
+              {/* Prev / Next Arrows */}
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={prevSlide}
+                  aria-label="Previous slide"
+                  className="liquid-glass-btn w-9 h-9 rounded-full flex items-center justify-center text-gray-700 dark:text-gray-200 hover:text-piwva-sage"
+                >
+                  <ChevronLeft size={17} />
+                </button>
+                <button
+                  onClick={nextSlide}
+                  aria-label="Next slide"
+                  className="liquid-glass-btn w-9 h-9 rounded-full flex items-center justify-center text-gray-700 dark:text-gray-200 hover:text-piwva-sage"
+                >
+                  <ChevronRight size={17} />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </main>
+
       <Footer />
     </div>
   );
