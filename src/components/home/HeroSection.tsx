@@ -2,6 +2,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { Heart, Users, ShieldCheck, Sparkles, ArrowRight, Baby } from "lucide-react";
 
 const stats = [
@@ -21,6 +22,53 @@ export function HeroSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="text-center max-w-3xl mx-auto">
+          {/* Mobile Hero Piwva Logo with Liquid Shimmer */}
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="md:hidden flex justify-center mb-5"
+          >
+            <div className="relative h-12 w-44">
+              <Image
+                src="/logo/piwva.png"
+                alt="Piwva"
+                fill
+                className="object-contain dark:brightness-0 dark:invert transition-all"
+                priority
+              />
+              <div
+                className="absolute inset-0 overflow-hidden pointer-events-none"
+                style={{
+                  WebkitMaskImage: "url('/logo/piwva.png')",
+                  maskImage: "url('/logo/piwva.png')",
+                  WebkitMaskSize: "contain",
+                  maskSize: "contain",
+                  WebkitMaskRepeat: "no-repeat",
+                  maskRepeat: "no-repeat",
+                  WebkitMaskPosition: "center",
+                  maskPosition: "center",
+                }}
+              >
+                <motion.div
+                  animate={{ x: ["-130%", "230%"] }}
+                  transition={{
+                    duration: 2.2,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    repeatDelay: 0.8,
+                  }}
+                  className="absolute inset-y-0 w-1/2 opacity-80 dark:opacity-45"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.9) 50%, transparent 100%)",
+                    transform: "skewX(-20deg)",
+                  }}
+                />
+              </div>
+            </div>
+          </motion.div>
+
           {/* Badge */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
