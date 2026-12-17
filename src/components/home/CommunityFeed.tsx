@@ -1,11 +1,11 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import {
   Heart, MessageCircle, Share2, Bookmark, Flag, MoreHorizontal,
   Plus, Image as ImageIcon, Video, Tag, ChevronDown, BadgeCheck,
-  Star, Filter, TrendingUp, Clock, Flame
+  Star, Filter, TrendingUp, Clock, Flame, X
 } from "lucide-react";
 import { COMMUNITY_POSTS, POST_CATEGORIES } from "@/lib/data";
 import { useLanguage } from "@/context/LanguageContext";
@@ -18,7 +18,11 @@ const sortFilters = [
   { label: "Trending", icon: Flame },
 ];
 
-function PostCard({ post, index }: { post: (typeof COMMUNITY_POSTS)[0]; index: number }) {
+type FeedPost = (typeof COMMUNITY_POSTS)[0] & {
+  videoUrl?: string;
+};
+
+function PostCard({ post, index }: { post: FeedPost; index: number }) {
   const [liked, setLiked] = useState(false);
   const [saved, setSaved] = useState(false);
   const [likeCount, setLikeCount] = useState(post.likes);
@@ -77,15 +81,24 @@ function PostCard({ post, index }: { post: (typeof COMMUNITY_POSTS)[0]; index: n
         <p className="text-gray-700 text-sm leading-relaxed">{post.content}</p>
       </div>
 
-      {/* Images */}
+      {/* Media (Auto-adjusts to Landscape 16:9, Square 1:1, or Portrait 9:16 TikTok/Reels) */}
       {post.images.length > 0 && (
-        <div className="relative mx-4 mb-3 rounded-xl overflow-hidden">
-          <Image
+        <div className="mx-4 mb-3 rounded-2xl overflow-hidden bg-black/5 dark:bg-black/30 flex items-center justify-center">
+          <img
             src={post.images[0]}
-            alt="Post image"
-            width={400}
-            height={240}
-            className="w-full h-48 object-cover"
+            alt="Post media"
+            className="w-full h-auto max-h-[600px] object-contain mx-auto"
+          />
+        </div>
+      )}
+
+      {post.videoUrl && (
+        <div className="mx-4 mb-3 rounded-2xl overflow-hidden bg-black/90 flex items-center justify-center">
+          <video
+            src={post.videoUrl}
+            controls
+            playsInline
+            className="w-full h-auto max-h-[600px] object-contain mx-auto"
           />
         </div>
       )}
@@ -137,23 +150,99 @@ function PostCard({ post, index }: { post: (typeof COMMUNITY_POSTS)[0]; index: n
   );
 }
 
-function CreatePostBox() {
+function CreatePostBox({ onCreatePost }: { onCreatePost: (post: FeedPost) => void }) {
   const { t } = useLanguage();
   const [expanded, setExpanded] = useState(false);
   const [content, setContent] = useState("");
   const [category, setCategory] = useState("");
+  const [tagInput, setTagInput] = useState("");
+  const [showTagInput, setShowTagInput] = useState(false);
+  const [mediaPreview, setMediaPreview] = useState<{ type: "image" | "video"; url: string } | null>(null);
+
+  const imageInputRef = useRef<HTMLInputElement>(null);
+  const videoInputRef = useRef<HTMLInputElement>(null);
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setExpanded(true);
+    setMediaPreview({ type: "image", url: URL.createObjectURL(file) });
+    e.target.value = "";
+  };
+
+  const handleVideoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setExpanded(true);
+    setMediaPreview({ type: "video", url: URL.createObjectURL(file) });
+    e.target.value = "";
+  };
+
+  const handlePublish = () => {
+    if (!content.trim() && !mediaPreview) return;
+    const parsedTags = tagInput
+      .split(",")
+      .map((tag) => tag.trim().replace(/^#/, ""))
+      .filter(Boolean);
+
+    const newPost: FeedPost = {
+      id: `user-${Date.now()}`,
+      user: {
+        name: "Sarah Parent",
+        avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&h=120&fit=crop",
+        role: "Parent",
+      },
+      timestamp: t("এইমাত্র", "Just now"),
+      babyAge: "",
+      category: category || "General Discussion",
+      content: content.trim(),
+      images: mediaPreview?.type === "image" ? [mediaPreview.url] : [],
+      videoUrl: mediaPreview?.type === "video" ? mediaPreview.url : undefined,
+      tags: parsedTags,
+      likes: 0,
+      comments: 0,
+      shares: 0,
+      saved: false,
+      isVerified: false,
+      verifiedType: "",
+    };
+
+    onCreatePost(newPost);
+    setContent("");
+    setCategory("");
+    setTagInput("");
+    setShowTagInput(false);
+    setMediaPreview(null);
+    setExpanded(false);
+  };
 
   return (
     <motion.div
       layout
       className="liquid-card rounded-3xl overflow-hidden mb-5"
     >
+      <input
+        ref={imageInputRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={handleImageChange}
+      />
+      <input
+        ref={videoInputRef}
+        type="file"
+        accept="video/*"
+        className="hidden"
+        onChange={handleVideoChange}
+      />
+
       <div className="p-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-gradient-to-br from-piwva-sage to-piwva-green flex items-center justify-center flex-shrink-0">
             <span className="text-white text-sm font-bold">P</span>
           </div>
           <button
+            type="button"
             onClick={() => setExpanded(true)}
             className="flex-1 h-10 px-4 rounded-xl bg-piwva-warm border border-piwva-beige text-gray-400 text-sm text-left hover:border-piwva-sage/50 transition-colors"
           >
@@ -177,34 +266,97 @@ function CreatePostBox() {
                 rows={3}
                 autoFocus
               />
+
+              {/* Media Preview (Auto-adjusts size) */}
+              {mediaPreview && (
+                <div className="relative rounded-2xl overflow-hidden bg-black/5 dark:bg-black/30 flex items-center justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setMediaPreview(null)}
+                    className="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80 transition-colors"
+                    aria-label="Remove media"
+                  >
+                    <X size={15} />
+                  </button>
+                  {mediaPreview.type === "image" ? (
+                    <img
+                      src={mediaPreview.url}
+                      alt="Upload preview"
+                      className="w-full h-auto max-h-[420px] object-contain mx-auto"
+                    />
+                  ) : (
+                    <video
+                      src={mediaPreview.url}
+                      controls
+                      playsInline
+                      className="w-full h-auto max-h-[420px] object-contain mx-auto"
+                    />
+                  )}
+                </div>
+              )}
+
+              {showTagInput && (
+                <input
+                  type="text"
+                  value={tagInput}
+                  onChange={(e) => setTagInput(e.target.value)}
+                  placeholder={t("ট্যাগ লিখুন (কমা দিয়ে, যেমন: babycare, feeding)", "Add tags separated by commas (e.g. babycare, feeding)")}
+                  className="w-full h-10 px-3 rounded-xl bg-piwva-warm border border-piwva-beige text-sm text-gray-700 placeholder:text-gray-400 outline-none focus:border-piwva-sage"
+                />
+              )}
+
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 className="w-full h-10 px-3 rounded-xl bg-piwva-warm border border-piwva-beige text-sm text-gray-600 outline-none focus:border-piwva-sage"
               >
-                <option value="">Select Category</option>
+                <option value="">{t("Category সিলেক্ট করুন", "Select Category")}</option>
                 {POST_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2">
-                  <button className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-piwva-sage bg-piwva-sage/10 hover:bg-piwva-sage/20 text-xs font-medium transition-colors">
+                  <button
+                    type="button"
+                    onClick={() => imageInputRef.current?.click()}
+                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-piwva-sage bg-piwva-sage/10 hover:bg-piwva-sage/20 text-xs font-medium transition-colors"
+                  >
                     <ImageIcon size={14} />
                     Photo
                   </button>
-                  <button className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-piwva-brown bg-piwva-brown/10 hover:bg-piwva-brown/20 text-xs font-medium transition-colors">
+                  <button
+                    type="button"
+                    onClick={() => videoInputRef.current?.click()}
+                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-piwva-brown bg-piwva-brown/10 hover:bg-piwva-brown/20 text-xs font-medium transition-colors"
+                  >
                     <Video size={14} />
                     Video
                   </button>
-                  <button className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-blue-500 bg-blue-500/10 hover:bg-blue-500/20 text-xs font-medium transition-colors">
+                  <button
+                    type="button"
+                    onClick={() => setShowTagInput((s) => !s)}
+                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-blue-500 bg-blue-500/10 hover:bg-blue-500/20 text-xs font-medium transition-colors"
+                  >
                     <Tag size={14} />
                     Tags
                   </button>
                 </div>
                 <div className="flex items-center gap-2">
-                  <button onClick={() => setExpanded(false)} className="px-4 py-2 rounded-xl text-sm text-gray-500 hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-800 dark:hover:text-white transition-colors">
-                    Cancel
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setExpanded(false);
+                      setMediaPreview(null);
+                    }}
+                    className="px-4 py-2 rounded-xl text-sm text-gray-500 hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-800 dark:hover:text-white transition-colors"
+                  >
+                    {t("বাতিল", "Cancel")}
                   </button>
-                  <button className="px-5 py-2 rounded-xl bg-piwva-sage text-white text-sm font-semibold hover:bg-piwva-green transition-colors">
+                  <button
+                    type="button"
+                    onClick={handlePublish}
+                    disabled={!content.trim() && !mediaPreview}
+                    className="px-5 py-2 rounded-xl bg-piwva-sage text-white text-sm font-semibold hover:bg-piwva-green disabled:opacity-50 transition-colors"
+                  >
                     {t("পোস্ট করুন", "Post")}
                   </button>
                 </div>
@@ -215,13 +367,28 @@ function CreatePostBox() {
 
         {!expanded && (
           <div className="flex items-center gap-3 mt-3 pt-3 border-t border-piwva-beige/40">
-            <button className="flex items-center gap-1.5 flex-1 justify-center py-1.5 rounded-xl text-gray-500 hover:bg-piwva-sage/15 hover:text-piwva-sage text-xs font-medium transition-colors">
+            <button
+              type="button"
+              onClick={() => imageInputRef.current?.click()}
+              className="flex items-center gap-1.5 flex-1 justify-center py-1.5 rounded-xl text-gray-500 hover:bg-piwva-sage/15 hover:text-piwva-sage text-xs font-medium transition-colors"
+            >
               <ImageIcon size={14} className="text-piwva-sage" /> Photo
             </button>
-            <button className="flex items-center gap-1.5 flex-1 justify-center py-1.5 rounded-xl text-gray-500 hover:bg-piwva-peach/15 hover:text-piwva-peach text-xs font-medium transition-colors">
+            <button
+              type="button"
+              onClick={() => videoInputRef.current?.click()}
+              className="flex items-center gap-1.5 flex-1 justify-center py-1.5 rounded-xl text-gray-500 hover:bg-piwva-peach/15 hover:text-piwva-peach text-xs font-medium transition-colors"
+            >
               <Video size={14} className="text-piwva-brown" /> Video
             </button>
-            <button className="flex items-center gap-1.5 flex-1 justify-center py-1.5 rounded-xl text-gray-500 hover:bg-blue-500/15 hover:text-blue-500 dark:hover:text-blue-400 text-xs font-medium transition-colors">
+            <button
+              type="button"
+              onClick={() => {
+                setExpanded(true);
+                setShowTagInput(true);
+              }}
+              className="flex items-center gap-1.5 flex-1 justify-center py-1.5 rounded-xl text-gray-500 hover:bg-blue-500/15 hover:text-blue-500 dark:hover:text-blue-400 text-xs font-medium transition-colors"
+            >
               <Tag size={14} className="text-blue-500" /> Tag
             </button>
           </div>
@@ -233,11 +400,12 @@ function CreatePostBox() {
 
 export function CommunityFeed() {
   const { t } = useLanguage();
+  const [posts, setPosts] = useState<FeedPost[]>(COMMUNITY_POSTS);
   const [activeSource, setActiveSource] = useState("All Posts");
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeSort, setActiveSort] = useState("Latest");
 
-  const filteredPosts = COMMUNITY_POSTS.filter((post) => {
+  const filteredPosts = posts.filter((post) => {
     const matchSource =
       activeSource === "All Posts" ||
       (activeSource === "Parents" && post.user.role === "Parent") ||
@@ -321,7 +489,7 @@ export function CommunityFeed() {
           </div>
 
           {/* Create Post */}
-          <CreatePostBox />
+          <CreatePostBox onCreatePost={(newPost) => setPosts((prev) => [newPost, ...prev])} />
 
           {/* Posts */}
           <div className="flex flex-col gap-3">

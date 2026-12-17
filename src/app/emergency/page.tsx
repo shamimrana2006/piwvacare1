@@ -354,20 +354,20 @@ function AiChatModal({ onClose }: { onClose: () => void }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-black/10 dark:border-white/10">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-white/20">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-piwva-sage to-piwva-green text-white flex items-center justify-center shadow-sm">
               <Bot size={20} />
             </div>
             <div>
-              <h3 className="font-bold text-gray-800 text-sm sm:text-base">{t("Piwva AI Assistant", "Piwva AI Assistant")}</h3>
-              <p className="text-[11px] text-piwva-sage font-medium">{t("Baby Care ও Health গাইড", "Baby Care & Health Guidance")}</p>
+              <h3 className="font-bold text-white text-sm sm:text-base">{t("Piwva AI Assistant", "Piwva AI Assistant")}</h3>
+              <p className="text-[11px] text-white/80 font-medium">{t("Baby Care ও Health গাইড", "Baby Care & Health Guidance")}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 text-gray-600 dark:text-gray-300"
+            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/15 text-white/85"
           >
             <X size={18} />
           </button>
@@ -384,12 +384,12 @@ function AiChatModal({ onClose }: { onClose: () => void }) {
                 className={`max-w-[85%] rounded-2xl px-4 py-3 text-xs sm:text-sm whitespace-pre-line leading-relaxed ${
                   msg.role === "user"
                     ? "bg-gradient-to-r from-piwva-sage to-piwva-green text-white rounded-br-sm"
-                    : "bg-black/5 dark:bg-white/10 text-gray-800 border border-black/5 dark:border-white/10 rounded-bl-sm"
+                    : "bg-white/15 text-white border border-white/25 rounded-bl-sm"
                 }`}
               >
                 {msg.content}
               </div>
-              <span className="text-[10px] text-gray-400 mt-1 px-1">{msg.time}</span>
+              <span className="text-[10px] text-white/65 mt-1 px-1">{msg.time}</span>
 
               {msg.role === "ai" && msg.suggestions && idx === messages.length - 1 && !isTyping && (
                 <div className="flex flex-wrap gap-1.5 mt-2">
@@ -398,7 +398,7 @@ function AiChatModal({ onClose }: { onClose: () => void }) {
                       key={s}
                       type="button"
                       onClick={() => handleSend(s)}
-                      className="text-[11px] px-3 py-1 rounded-full bg-piwva-sage/15 hover:bg-piwva-sage/25 text-piwva-sage border border-piwva-sage/25 transition-colors"
+                      className="text-[11px] px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 transition-colors"
                     >
                       {s}
                     </button>
@@ -410,13 +410,13 @@ function AiChatModal({ onClose }: { onClose: () => void }) {
 
           {isTyping && (
             <div className="flex items-start">
-              <div className="bg-black/5 dark:bg-white/10 border border-black/5 dark:border-white/10 rounded-2xl rounded-bl-sm px-4 py-3 flex gap-1.5">
+              <div className="bg-white/15 border border-white/25 rounded-2xl rounded-bl-sm px-4 py-3 flex gap-1.5">
                 {[0, 1, 2].map((i) => (
                   <motion.span
                     key={i}
                     animate={{ y: [-3, 0, -3] }}
                     transition={{ duration: 0.7, repeat: Infinity, delay: i * 0.15 }}
-                    className="w-1.5 h-1.5 rounded-full bg-piwva-sage"
+                    className="w-1.5 h-1.5 rounded-full bg-white"
                   />
                 ))}
               </div>
@@ -431,14 +431,14 @@ function AiChatModal({ onClose }: { onClose: () => void }) {
             e.preventDefault();
             handleSend(input);
           }}
-          className="p-3 sm:p-4 border-t border-black/10 dark:border-white/10 flex items-center gap-2"
+          className="p-3 sm:p-4 border-t border-white/20 flex items-center gap-2"
         >
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={t("Feeding, ঘুম বা জ্বর নিয়ে প্রশ্ন লিখুন...", "Ask about feeding, sleep, fever...")}
-            className="flex-1 px-4 py-2.5 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-piwva-sage"
+            className="flex-1 px-4 py-2.5 rounded-full bg-white/15 border border-white/25 text-sm text-white placeholder:text-white/65 focus:outline-none focus:border-white/50"
           />
           <button
             type="submit"

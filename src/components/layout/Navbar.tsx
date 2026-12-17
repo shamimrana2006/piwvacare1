@@ -494,12 +494,12 @@ export function Navbar() {
               <div className="relative mb-5">
                 <Search
                   size={16}
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/75"
                 />
                 <input
                   type="text"
                   placeholder={t("Products, Post খুঁজুন...", "Search products, posts...")}
-                  className="w-full h-11 pl-10 pr-4 rounded-full bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/20 text-sm text-gray-800 dark:text-white outline-none focus:bg-white dark:focus:bg-white/20 shadow-inner"
+                  className="w-full h-11 pl-10 pr-4 rounded-full bg-white/15 border border-white/30 text-sm text-white placeholder:text-white/70 outline-none focus:bg-white/25 shadow-inner"
                 />
               </div>
 
@@ -519,13 +519,13 @@ export function Navbar() {
                         onClick={() => setMobileOpen(false)}
                         className={`flex items-center justify-between px-4 py-3 rounded-2xl text-base font-medium transition-opacity active:opacity-60 ${
                           isActive
-                            ? "text-piwva-sage font-semibold"
-                            : "text-gray-700 dark:text-gray-200"
+                            ? "text-white font-semibold bg-white/15"
+                            : "text-white/90 hover:text-white"
                         }`}
                       >
                         <span>{link.label}</span>
                         {isActive && (
-                          <span className="w-2 h-2 rounded-full bg-piwva-sage" />
+                          <span className="w-2 h-2 rounded-full bg-white" />
                         )}
                       </Link>
                     </motion.div>
@@ -534,14 +534,14 @@ export function Navbar() {
               </nav>
 
               {/* Mobile Theme Quick Switch */}
-              <div className="border-t border-white/60 dark:border-white/10 pt-4 pb-4 space-y-3">
+              <div className="border-t border-white/25 pt-4 pb-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-white/75">
                     Theme
                   </span>
                   <button
                     onClick={toggleMode}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/60 dark:bg-white/10 text-xs font-semibold text-gray-800 dark:text-white"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-semibold text-white"
                   >
                     {mode === "dark" ? <Moon size={13} /> : <Sun size={13} />}
                     {mode === "dark" ? t("ডার্ক মোড", "Dark Mode") : t("লাইট মোড", "Light Mode")}
@@ -567,7 +567,7 @@ export function Navbar() {
                 </div>
               </div>
 
-              <div className="border-t border-white/60 dark:border-white/10 pt-4 space-y-1">
+              <div className="border-t border-white/25 pt-4 space-y-1">
                 {profileMenu.map((item, i) => (
                   <motion.div
                     key={item.label}
@@ -578,14 +578,14 @@ export function Navbar() {
                     <Link
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm text-gray-700 dark:text-gray-200 transition-opacity active:opacity-60"
+                      className="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm text-white/90 hover:text-white transition-opacity active:opacity-60"
                     >
                       <item.icon size={17} />
                       {item.label}
                     </Link>
                   </motion.div>
                 ))}
-                <button className="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm text-red-500 w-full transition-opacity active:opacity-60">
+                <button className="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm text-rose-300 w-full transition-opacity active:opacity-60">
                   <LogOut size={17} />
                   {t("লগআউট", "Logout")}
                 </button>
