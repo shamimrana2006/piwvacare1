@@ -41,9 +41,9 @@ export function Footer() {
   ];
 
   return (
-    <footer className="px-3 sm:px-6 pb-24 md:pb-8 pt-10">
-      <div className="liquid-card max-w-7xl mx-auto rounded-[2rem] px-6 sm:px-10 pt-12 pb-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+    <footer className="px-3 sm:px-6 pb-28 md:pb-8 pt-7 sm:pt-10">
+      <div className="liquid-card max-w-7xl mx-auto rounded-3xl sm:rounded-[2rem] px-5 sm:px-10 pt-8 sm:pt-12 pb-7 sm:pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 mb-8 sm:mb-10">
           {/* Brand */}
           <div className="lg:col-span-1">
             <div className="mb-4">

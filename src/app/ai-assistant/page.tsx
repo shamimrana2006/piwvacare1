@@ -117,9 +117,9 @@ export default function AIAssistantPage() {
 
   return (
     <div className="pt-2 md:pt-20 min-h-screen flex flex-col">
-      <div className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex flex-col">
+      <div className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-5 sm:py-8 flex flex-col">
         {/* Header */}
-        <div className="flex items-center gap-4 mb-6">
+        <div className="flex items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
           <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-piwva-sage to-piwva-green flex items-center justify-center shadow-lg shadow-piwva-sage/30">
             <Star size={24} className="text-white" />
           </div>
@@ -166,9 +166,9 @@ export default function AIAssistantPage() {
         </div>
 
         {/* Chat Area */}
-        <div className="liquid-card flex-1 rounded-3xl overflow-hidden flex flex-col" style={{ minHeight: "500px" }}>
+        <div className="assistant-chat liquid-card flex-1 rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col" style={{ minHeight: "500px" }}>
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-5 space-y-1">
+          <div className="flex-1 overflow-y-auto p-3 sm:p-5 space-y-1">
             {messages.map((msg, i) => (
               <div key={i} className={`flex items-end gap-2 mb-4 ${msg.role === "user" ? "flex-row-reverse" : ""}`}>
                 {msg.role === "ai" && (
@@ -225,7 +225,7 @@ export default function AIAssistantPage() {
           </div>
 
           {/* Input */}
-          <div className="p-4 border-t border-piwva-beige/40">
+          <div className="p-3 sm:p-4 border-t border-piwva-beige/40">
             <div className="flex items-center gap-3">
               <input
                 type="text"

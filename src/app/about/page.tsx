@@ -74,9 +74,9 @@ export default function AboutPage() {
       </section>
 
       {/* Our Story */}
-      <section className="py-16 px-4">
+      <section className="py-10 sm:py-16 px-4">
         <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="grid md:grid-cols-2 gap-8 sm:gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -107,7 +107,7 @@ export default function AboutPage() {
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="relative"
+              className="relative mt-2 md:mt-0"
             >
               <div className="bg-gradient-to-br from-piwva-sage/20 to-piwva-peach/20 rounded-3xl p-8 text-center">
                 <div className="text-6xl mb-4">🍼</div>

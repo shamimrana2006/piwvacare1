@@ -87,7 +87,8 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         {/* Wishlist */}
         <button
           onClick={() => setWishlisted((w) => !w)}
-          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-sm opacity-0 group-hover:opacity-100 transition-opacity"
+          aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
+          className="absolute top-2 right-2 sm:top-3 sm:right-3 w-10 h-10 rounded-full bg-white/95 backdrop-blur-sm flex items-center justify-center shadow-sm opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
         >
           <Heart size={15} className={wishlisted ? "fill-red-500 text-red-500" : "text-gray-400"} />
         </button>
@@ -95,7 +96,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         {/* Quick View */}
         <Link
           href={`/products/${product.id}`}
-          className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/90 backdrop-blur-sm text-xs font-semibold text-gray-700 shadow-sm opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all"
+          className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/95 backdrop-blur-sm text-xs font-semibold text-gray-700 shadow-sm opacity-100 sm:opacity-0 sm:group-hover:opacity-100 translate-y-0 sm:translate-y-2 sm:group-hover:translate-y-0 transition-all whitespace-nowrap"
         >
           <Eye size={13} />
           Quick View
@@ -103,7 +104,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
       </div>
 
       {/* Info */}
-      <div className="p-4">
+      <div className="p-3 sm:p-4">
         <div className="flex items-center gap-1 mb-1">
           <span className="text-xs text-piwva-brown bg-piwva-beige/60 px-2 py-0.5 rounded-full">{product.ageGroup}</span>
         </div>

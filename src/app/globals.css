@@ -259,6 +259,10 @@ body,
 }
 
 @media (max-width: 767px) {
+  .fixed.bottom-0.md\:bottom-auto {
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+
   .piwva-bag-container {
     bottom: 84px;
     left: 16px;
@@ -801,6 +805,100 @@ input[type="range"]::-webkit-slider-thumb {
   cursor: pointer;
   box-shadow: 0 2px 6px rgba(123,158,135,0.4);
   transition: transform 0.2s ease;
+}
+
+/* Mobile layout: preserve readable surfaces and leave room for the docked nav. */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: 6rem;
+  }
+
+  body {
+    background-attachment: scroll;
+    font-size: 15px;
+  }
+
+  .liquid-card,
+  .post-card,
+  .product-card,
+  .info-card {
+    border-radius: 20px;
+  }
+
+  .filter-pill {
+    min-height: 42px;
+    padding: 9px 14px;
+  }
+
+  .product-card:hover,
+  .post-card:hover,
+  .info-card:hover {
+    transform: none;
+  }
+
+  .settings-tabs > div {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px;
+    border-radius: 18px;
+  }
+
+  .settings-tabs > div > button {
+    width: auto;
+    min-width: max-content;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid rgb(var(--piwva-accent-rgb) / 0.16);
+    border-radius: 14px;
+    white-space: nowrap;
+  }
+
+  .settings-tabs > div > button svg:last-child {
+    display: none;
+  }
+
+  .assistant-chat {
+    min-height: min(68vh, 620px) !important;
+  }
+
+  .checkout-progress > div {
+    min-width: 0;
+  }
+
+  .checkout-progress > div > div {
+    width: 34px;
+    height: 34px;
+  }
+
+  .bag-drawer-header {
+    padding: 16px 16px 14px;
+  }
+
+  .bag-drawer-footer {
+    padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 380px) {
+  .checkout-progress > div span {
+    font-size: 10px;
+  }
+
+  .product-card .p-3 {
+    padding: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 input[type="range"]::-webkit-slider-thumb:hover {

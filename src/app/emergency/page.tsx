@@ -540,20 +540,20 @@ export default function EmergencyPage() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 }}
-            className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto mb-6"
+            className="grid w-full min-w-0 grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-4xl mx-auto mb-6"
           >
             {/* 1. Ask AI */}
             <button
               type="button"
               onClick={() => setShowAiModal(true)}
-              className="group liquid-card rounded-3xl p-6 flex flex-col items-center justify-center text-center gap-3 border border-piwva-sage/30 hover:border-piwva-sage/60 hover:-translate-y-1 transition-all"
+              className="group w-full min-w-0 liquid-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center text-center gap-3 border border-piwva-sage/30 hover:border-piwva-sage/60 hover:-translate-y-1 transition-all"
             >
               <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-piwva-sage to-piwva-green text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
                 <Bot size={28} />
               </div>
               <div>
-                <div className="text-lg font-bold text-gray-800">{t("Ask AI (AI চ্যাট)", "Ask AI")}</div>
-                <div className="text-xs text-gray-500 mt-0.5">
+                <div className="text-base sm:text-lg font-bold text-gray-800 [overflow-wrap:anywhere]">{t("Ask AI (AI চ্যাট)", "Ask AI")}</div>
+                <div className="text-xs text-gray-500 mt-0.5 [overflow-wrap:anywhere]">
                   {t("তাৎক্ষণিক Baby Care গাইড", "Instant baby care guidance")}
                 </div>
               </div>
@@ -566,14 +566,14 @@ export default function EmergencyPage() {
                 setDoctorSent(false);
                 setShowDoctorModal(true);
               }}
-              className="group liquid-card rounded-3xl p-6 flex flex-col items-center justify-center text-center gap-3 border border-sky-500/25 hover:border-sky-500/55 hover:-translate-y-1 transition-all"
+              className="group w-full min-w-0 liquid-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center text-center gap-3 border border-sky-500/25 hover:border-sky-500/55 hover:-translate-y-1 transition-all"
             >
               <div className="w-14 h-14 rounded-2xl bg-sky-500/15 border border-sky-500/30 text-sky-600 dark:text-sky-400 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Stethoscope size={28} />
               </div>
               <div>
-                <div className="text-lg font-bold text-gray-800">{t("Contact Doctor", "Contact Doctor")}</div>
-                <div className="text-xs text-gray-500 mt-0.5">
+                <div className="text-base sm:text-lg font-bold text-gray-800 [overflow-wrap:anywhere]">{t("Contact Doctor", "Contact Doctor")}</div>
+                <div className="text-xs text-gray-500 mt-0.5 [overflow-wrap:anywhere]">
                   {t("Pediatrician-এর পরামর্শ নিন", "Consult a pediatrician")}
                 </div>
               </div>
@@ -582,16 +582,16 @@ export default function EmergencyPage() {
             {/* 3. Call Emergency (Govt) */}
             <a
               href="tel:999"
-              className="group liquid-card rounded-3xl p-6 flex flex-col items-center justify-center text-center gap-3 border border-rose-500/30 hover:border-rose-500/65 bg-rose-500/5 dark:bg-rose-500/10 hover:-translate-y-1 transition-all"
+              className="group w-full min-w-0 liquid-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center text-center gap-3 border border-rose-500/30 hover:border-rose-500/65 bg-rose-500/5 dark:bg-rose-500/10 hover:-translate-y-1 transition-all"
             >
               <div className="w-14 h-14 rounded-2xl bg-rose-500 text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
                 <PhoneCall size={26} />
               </div>
               <div>
-                <div className="text-lg font-bold text-rose-600 dark:text-rose-400">
+                <div className="text-base sm:text-lg font-bold text-rose-600 dark:text-rose-400 [overflow-wrap:anywhere]">
                   {t("Call Emergency (Govt)", "Call Emergency (Govt)")}
                 </div>
-                <div className="text-xs text-gray-500 mt-0.5">
+                <div className="text-xs text-gray-500 mt-0.5 [overflow-wrap:anywhere]">
                   {t("সাথে সাথে 999-এ কল করুন", "Dial 999 immediately")}
                 </div>
               </div>

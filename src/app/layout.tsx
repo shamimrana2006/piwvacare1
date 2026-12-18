@@ -39,7 +39,7 @@ export default function RootLayout({
             <BagProvider>
               <Navbar />
               <main className="min-h-screen">{children}</main>
-              <ShoppingBag />
+              {/* <ShoppingBag /> */}
               <Toaster />
             </BagProvider>
           </ThemeProvider>

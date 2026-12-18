@@ -380,7 +380,7 @@ export function Navbar() {
                 <span className="absolute top-1.5 right-2 w-2 h-2 bg-piwva-peach rounded-full ring-2 ring-white/80" />
               </button>
 
-              {/* Shopping Bag */}
+              {/* Shopping Bag (hidden for now)
               <button
                 onClick={openBag}
                 className="liquid-glass-btn hidden md:flex relative w-9 h-9 rounded-full items-center justify-center text-gray-700 dark:text-gray-200 hover:text-piwva-sage"
@@ -399,6 +399,7 @@ export function Navbar() {
                   </motion.span>
                 )}
               </button>
+              */}
 
               {/* Profile */}
               <div className="relative hidden md:block" ref={profileRef}>

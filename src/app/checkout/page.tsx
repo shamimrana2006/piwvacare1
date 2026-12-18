@@ -60,16 +60,16 @@ export default function CheckoutPage() {
         <h1 className="text-2xl font-bold text-gray-800 mb-8">Checkout</h1>
 
         {/* Progress Steps */}
-        <div className="flex items-center gap-2 mb-8">
+        <div className="checkout-progress flex items-center justify-between sm:justify-start gap-1 sm:gap-2 mb-6 sm:mb-8">
           {["Delivery Info", "Payment", "Review"].map((s, i) => (
             <React.Fragment key={s}>
-              <div className={`flex items-center gap-2 ${step === i + 1 ? "text-piwva-sage" : step > i + 1 ? "text-green-500" : "text-gray-400"}`}>
+              <div className={`flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2 ${step === i + 1 ? "text-piwva-sage" : step > i + 1 ? "text-green-500" : "text-gray-400"}`}>
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold border-2 ${step === i + 1 ? "border-piwva-sage bg-piwva-sage text-white" : step > i + 1 ? "border-green-500 bg-green-500 text-white" : "border-gray-300"}`}>
                   {step > i + 1 ? "✓" : i + 1}
                 </div>
-                <span className="font-medium text-sm hidden sm:block">{s}</span>
+                <span className="font-medium text-[11px] sm:text-sm whitespace-nowrap">{s}</span>
               </div>
-              {i < 2 && <ChevronRight size={16} className="text-gray-300" />}
+              {i < 2 && <ChevronRight size={16} className="text-gray-300 shrink-0" />}
             </React.Fragment>
           ))}
         </div>
@@ -78,7 +78,7 @@ export default function CheckoutPage() {
           {/* Form */}
           <div className="lg:col-span-2 space-y-5">
             {step === 1 && (
-              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="liquid-card rounded-3xl p-6">
+              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="liquid-card rounded-2xl sm:rounded-3xl p-4 sm:p-6">
                 <h2 className="font-bold text-gray-800 text-lg mb-5">Delivery Information</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {["Full Name", "Phone Number"].map((f) => (
@@ -111,7 +111,7 @@ export default function CheckoutPage() {
             )}
 
             {step === 2 && (
-              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="liquid-card rounded-3xl p-6">
+              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="liquid-card rounded-2xl sm:rounded-3xl p-4 sm:p-6">
                 <h2 className="font-bold text-gray-800 text-lg mb-5">Payment Method</h2>
                 <div className="space-y-3">
                   {paymentMethods.map((pm) => (
@@ -132,7 +132,7 @@ export default function CheckoutPage() {
             )}
 
             {step === 3 && (
-              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="liquid-card rounded-3xl p-6">
+              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="liquid-card rounded-2xl sm:rounded-3xl p-4 sm:p-6">
                 <h2 className="font-bold text-gray-800 text-lg mb-5">Review Your Order</h2>
                 <div className="space-y-3 mb-5">
                   {items.map((item) => (

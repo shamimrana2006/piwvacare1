@@ -101,7 +101,7 @@ export default function SettingsPage() {
 
         <div className="flex flex-col lg:flex-row gap-6">
           {/* Sidebar */}
-          <aside className="lg:w-56 flex-shrink-0">
+          <aside className="settings-tabs lg:w-56 flex-shrink-0">
             <div className="liquid-card rounded-3xl overflow-hidden">
               {settingsTabs.map((tab) => (
                 <button

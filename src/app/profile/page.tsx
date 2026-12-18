@@ -69,13 +69,13 @@ export default function ProfilePage() {
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 mb-6">
+        <div className="grid grid-cols-2 min-[420px]:grid-cols-3 sm:grid-cols-6 gap-3 mb-6">
           {activityTabs.map((tab) => (
             <motion.button
               key={tab.label}
               whileTap={{ scale: 0.95 }}
               onClick={() => setActiveTab(tab.label)}
-              className={`flex flex-col items-center gap-1 p-3 rounded-3xl border transition-all ${
+              className={`min-h-[92px] flex flex-col items-center justify-center gap-1 p-3 rounded-2xl sm:rounded-3xl border transition-all ${
                 activeTab === tab.label
                   ? "border-piwva-sage bg-piwva-sage/15 shadow-md"
                   : "liquid-card hover:border-piwva-sage/40"

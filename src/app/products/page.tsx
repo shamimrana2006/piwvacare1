@@ -70,8 +70,8 @@ export default function ProductsPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <main className="flex-1 pt-8 md:pt-36 pb-16 px-4 sm:px-6 lg:px-8 flex items-center">
-        <div className="max-w-6xl mx-auto w-full">
+      <main className="flex-1 pt-6 sm:pt-8 md:pt-36 pb-10 sm:pb-16 px-4 sm:px-6 lg:px-8 flex items-center">
+        <div className="max-w-6xl mx-auto w-full min-w-0 overflow-x-clip">
           {/* Single Upcoming Product Banner Slider */}
           <div className="liquid-card relative rounded-[2rem] overflow-hidden">
             <AnimatePresence mode="wait">
@@ -81,16 +81,16 @@ export default function ProductsPage() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -24 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="grid md:grid-cols-2 items-center min-h-[400px] md:min-h-[440px]"
+                className="grid w-full min-w-0 md:grid-cols-2 items-center min-h-0 md:min-h-[440px]"
               >
                 {/* Left Content */}
-                <div className="p-7 sm:p-10 md:p-12 flex flex-col justify-center">
-                  <div className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-piwva-sage/15 border border-piwva-sage/30 text-piwva-sage text-xs font-semibold mb-5">
+                <div className="w-full min-w-0 p-5 sm:p-10 md:p-12 flex flex-col justify-center">
+                  <div className="inline-flex max-w-full items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-piwva-sage/15 border border-piwva-sage/30 text-piwva-sage text-xs font-semibold mb-5">
                     <SlideIcon size={13} />
                     <span>{slide.badge}</span>
                   </div>
 
-                  <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-gray-800 leading-tight mb-4">
+                  <h1 className="min-w-0 text-2xl sm:text-4xl md:text-5xl font-display font-bold text-gray-800 leading-tight mb-4 [overflow-wrap:anywhere]">
                     {slide.title}
                   </h1>
 
@@ -118,8 +118,8 @@ export default function ProductsPage() {
                 </div>
 
                 {/* Right Image */}
-                <div className="p-3 sm:p-4 md:p-6 md:h-full">
-                  <div className="relative h-64 sm:h-80 md:h-full min-h-[280px] overflow-hidden rounded-3xl">
+                <div className="w-full min-w-0 p-3 sm:p-4 md:p-6 md:h-full">
+                  <div className="relative h-56 sm:h-80 md:h-full min-h-[220px] md:min-h-[280px] overflow-hidden rounded-2xl sm:rounded-3xl">
                     <Image
                       src={slide.image}
                       alt={slide.title}
@@ -137,7 +137,7 @@ export default function ProductsPage() {
             </AnimatePresence>
 
             {/* Slider Controls */}
-            <div className="flex items-center justify-between px-7 sm:px-10 md:px-12 pb-6 pt-2">
+            <div className="flex items-center justify-between px-5 sm:px-10 md:px-12 pb-5 sm:pb-6 pt-2">
               {/* Dots */}
               <div className="flex items-center gap-2">
                 {upcomingSlides.map((s, idx) => (

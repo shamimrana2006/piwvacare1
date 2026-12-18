@@ -42,7 +42,7 @@ function PostCard({ post, index }: { post: FeedPost; index: number }) {
       {/* Post Header */}
       <div className="flex items-start justify-between p-4 pb-3">
         <div className="flex items-center gap-3">
-          <div className="relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-piwva-beige ring-offset-1">
+          <div className="relative w-11 h-11 aspect-square shrink-0 rounded-full overflow-hidden ring-2 ring-piwva-beige ring-offset-1">
             <Image src={post.user.avatar} alt={post.user.name} fill className="object-cover" />
           </div>
           <div>
@@ -67,7 +67,7 @@ function PostCard({ post, index }: { post: FeedPost; index: number }) {
           </div>
         </div>
         <div className="flex items-center gap-1">
-          <span className="text-xs px-2 py-1 rounded-full bg-piwva-warm text-piwva-brown font-medium">
+          <span className="hidden sm:inline-block text-xs px-2 py-1 rounded-full bg-piwva-warm text-piwva-brown font-medium">
             {post.category}
           </span>
           <button className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:bg-black/5 dark:hover:bg-white/10 hover:text-gray-700 dark:hover:text-white transition-colors">
@@ -238,7 +238,7 @@ function CreatePostBox({ onCreatePost }: { onCreatePost: (post: FeedPost) => voi
 
       <div className="p-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-piwva-sage to-piwva-green flex items-center justify-center flex-shrink-0">
+          <div className="w-10 h-10 aspect-square rounded-full bg-gradient-to-br from-piwva-sage to-piwva-green flex items-center justify-center flex-shrink-0">
             <span className="text-white text-sm font-bold">P</span>
           </div>
           <button
@@ -426,7 +426,7 @@ export function CommunityFeed() {
   });
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
       <div className="flex flex-col lg:flex-row gap-6">
         {/* Main Feed */}
         <div className="flex-1 min-w-0">
