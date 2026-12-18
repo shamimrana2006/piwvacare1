@@ -1,20 +1,20 @@
 "use client";
 import React, { useState } from "react";
+import { notFound, useParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { useParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { Star, ShoppingBag, Zap, ChevronLeft, Shield, Truck, RefreshCw, Heart } from "lucide-react";
 import { PRODUCTS } from "@/lib/data";
 import { useBag } from "@/context/BagContext";
 import { ProductCard } from "@/components/products/ProductCard";
 import { Footer } from "@/components/layout/Footer";
-import type { BagItem } from "@/context/BagContext";
 
 export default function ProductDetailPage() {
   const params = useParams();
   const productId = params?.id as string;
-  const product = PRODUCTS.find((p) => p.id === productId) || PRODUCTS[0];
+  const product = PRODUCTS.find((p) => p.id === productId);
+  if (!product) notFound();
   const related = PRODUCTS.filter((p) => p.id !== product.id && p.category === product.category).slice(0, 4);
   const { addItem } = useBag();
   const [mainImg, setMainImg] = useState(0);
@@ -34,19 +34,18 @@ export default function ProductDetailPage() {
       ? { x: rect.left, y: rect.top, width: rect.width, height: rect.height }
       : undefined;
 
-    for (let i = 0; i < qty; i++) {
-      addItem(
-        {
-          id: product.id,
-          name: product.name,
-          price: product.price,
-          discountPrice: product.discountPrice ?? undefined,
-          image: product.image,
-          ageGroup: product.ageGroup,
-        },
-        origin
-      );
-    }
+    addItem(
+      {
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        discountPrice: product.discountPrice ?? undefined,
+        image: product.image,
+        ageGroup: product.ageGroup,
+      },
+      origin,
+      qty
+    );
     setAdded(true);
     setTimeout(() => setAdded(false), 1500);
   };

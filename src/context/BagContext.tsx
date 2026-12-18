@@ -29,7 +29,7 @@ interface BagContextType {
   totalCount: number;
   totalPrice: number;
   animatingData: AnimatingBagData | null;
-  addItem: (item: Omit<BagItem, "quantity">, origin?: BagItemOrigin) => void;
+  addItem: (item: Omit<BagItem, "quantity">, origin?: BagItemOrigin, quantity?: number) => void;
   removeItem: (id: string) => void;
   updateQuantity: (id: string, qty: number) => void;
   clearBag: () => void;
@@ -51,8 +51,9 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
   const totalCount = items.reduce((sum, i) => sum + i.quantity, 0);
   const totalPrice = items.reduce((sum, i) => sum + (i.discountPrice ?? i.price) * i.quantity, 0);
 
-  const addItem = useCallback((item: Omit<BagItem, "quantity">, origin?: BagItemOrigin) => {
-    const fullItem: BagItem = { ...item, quantity: 1 };
+  const addItem = useCallback((item: Omit<BagItem, "quantity">, origin?: BagItemOrigin, quantity = 1) => {
+    const amount = Math.max(1, Math.floor(quantity));
+    const fullItem: BagItem = { ...item, quantity: amount };
     
     // 1. Trigger cinematic bag animation with source origin
     setAnimatingData({ item: fullItem, origin });
@@ -61,7 +62,7 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
     setItems((prev) => {
       const existing = prev.find((i) => i.id === item.id);
       if (existing) {
-        return prev.map((i) => (i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i));
+        return prev.map((i) => (i.id === item.id ? { ...i, quantity: i.quantity + amount } : i));
       }
       return [...prev, fullItem];
     });
