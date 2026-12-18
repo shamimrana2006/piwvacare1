@@ -70,7 +70,7 @@ export default function ProductsPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <main className="flex-1 pt-8 md:pt-28 pb-16 px-4 sm:px-6 lg:px-8 flex items-center">
+      <main className="flex-1 pt-8 md:pt-36 pb-16 px-4 sm:px-6 lg:px-8 flex items-center">
         <div className="max-w-6xl mx-auto w-full">
           {/* Single Upcoming Product Banner Slider */}
           <div className="liquid-card relative rounded-[2rem] overflow-hidden">
@@ -118,17 +118,19 @@ export default function ProductsPage() {
                 </div>
 
                 {/* Right Image */}
-                <div className="relative h-64 sm:h-80 md:h-full min-h-[280px] overflow-hidden m-3 md:m-4 rounded-3xl">
-                  <Image
-                    src={slide.image}
-                    alt={slide.title}
-                    fill
-                    className="object-cover"
-                    priority
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
-                  <div className="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-full bg-white/75 dark:bg-black/50 backdrop-blur-md text-xs font-semibold text-gray-800 dark:text-white border border-white/60">
-                    Upcoming Collection
+                <div className="p-3 sm:p-4 md:p-6 md:h-full">
+                  <div className="relative h-64 sm:h-80 md:h-full min-h-[280px] overflow-hidden rounded-3xl">
+                    <Image
+                      src={slide.image}
+                      alt={slide.title}
+                      fill
+                      className="object-cover"
+                      priority
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+                    <div className="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-full bg-white/75 dark:bg-black/50 backdrop-blur-md text-xs font-semibold text-gray-800 dark:text-white border border-white/60">
+                      Upcoming Collection
+                    </div>
                   </div>
                 </div>
               </motion.div>

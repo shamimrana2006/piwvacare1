@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useRef, useEffect } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   AlertTriangle,
@@ -14,6 +15,7 @@ import {
   Stethoscope,
   Send,
   CheckCircle2,
+  HeartPulse,
 } from "lucide-react";
 import { EMERGENCY_INFO, AGE_GROUPS } from "@/lib/data";
 import { Footer } from "@/components/layout/Footer";
@@ -460,6 +462,14 @@ export default function EmergencyPage() {
   const [showDoctorModal, setShowDoctorModal] = useState(false);
   const [doctorSent, setDoctorSent] = useState(false);
   const [showAiModal, setShowAiModal] = useState(false);
+  const [showLogo, setShowLogo] = useState(true);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setShowLogo((prev) => !prev);
+    }, 2800);
+    return () => clearInterval(timer);
+  }, []);
 
   const infoCards = EMERGENCY_INFO[selectedAge as keyof typeof EMERGENCY_INFO] || EMERGENCY_INFO["0-3"];
 
@@ -468,14 +478,40 @@ export default function EmergencyPage() {
       {/* Hero Section */}
       <section className="hero-gradient min-h-[calc(100dvh-76px)] md:min-h-screen flex flex-col justify-center pt-8 md:pt-24 pb-10 px-4">
         <div className="max-w-5xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-piwva-sage/15 border border-piwva-sage/30 text-piwva-sage text-xs font-semibold mb-4"
-          >
-            <Shield size={14} />
-            <span>{t("Baby Health ও জরুরি সহায়তা", "Baby Health & Care Support")}</span>
-          </motion.div>
+          {/* Large Animated Piwva Logo <-> Support Icon */}
+          <div className="h-20 sm:h-24 flex items-center justify-center mb-4">
+            <AnimatePresence mode="wait">
+              {showLogo ? (
+                <motion.div
+                  key="piwva-logo"
+                  initial={{ opacity: 0, scale: 0.75, y: 8 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.75, y: -8 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative w-32 h-14 sm:w-40 sm:h-16"
+                >
+                  <Image
+                    src="/logo/piwva.png"
+                    alt="Piwva"
+                    fill
+                    className="object-contain dark:brightness-0 dark:invert"
+                    priority
+                  />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="support-icon"
+                  initial={{ opacity: 0, scale: 0.75, y: 8 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.75, y: -8 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="text-piwva-sage"
+                >
+                  <HeartPulse size={60} className="sm:w-16 sm:h-16 animate-pulse" />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
 
           <motion.h1
             initial={{ opacity: 0, y: 14 }}
